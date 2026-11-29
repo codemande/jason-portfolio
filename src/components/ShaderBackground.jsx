@@ -117,9 +117,17 @@ export default function ShaderBackground() {
 
     // Render at reduced resolution: the effect is soft, so it costs almost nothing.
     const SCALE = 0.5;
+    let lastW = 0;
+    let lastH = 0;
     const resize = () => {
-      const w = Math.max(2, Math.floor(window.innerWidth * SCALE));
-      const h = Math.max(2, Math.floor(window.innerHeight * SCALE));
+      const iw = window.innerWidth;
+      const ih = window.innerHeight;
+      // Ignore height-only changes (mobile address bar show/hide) to avoid flicker.
+      if (lastW && iw === lastW && Math.abs(ih - lastH) < 220) return;
+      lastW = iw;
+      lastH = ih;
+      const w = Math.max(2, Math.floor(iw * SCALE));
+      const h = Math.max(2, Math.floor(ih * SCALE));
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
