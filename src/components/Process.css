@@ -1,0 +1,83 @@
+.steps {
+  position: relative;
+  max-width: 980px;
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.steps-rail {
+  position: absolute;
+  left: 31px;
+  top: 30px;
+  bottom: 30px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.steps-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top;
+  background: linear-gradient(var(--cyan), var(--violet), var(--magenta));
+  box-shadow: 0 0 18px var(--violet);
+  border-radius: 2px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+.step-node {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--cyan);
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 30px rgba(0, 229, 255, 0.15);
+}
+.step-card {
+  flex: 1;
+  padding: 26px 30px;
+  transition: transform 0.4s var(--ease), border-color 0.4s;
+}
+.step-card:hover {
+  transform: translateX(8px);
+  border-color: var(--line-strong);
+}
+.step-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.step-card p {
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .step {
+    gap: 16px;
+  }
+  .step-node {
+    width: 52px;
+    height: 52px;
+  }
+  .steps-rail {
+    left: 25px;
+  }
+  .step-card {
+    padding: 20px;
+  }
+}

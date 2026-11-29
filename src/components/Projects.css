@@ -1,0 +1,205 @@
+.proj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 140px;
+  margin-top: 90px;
+}
+
+.proj {
+  --accent: var(--cyan);
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+.proj-flip {
+  grid-template-columns: 0.9fr 1.25fr;
+}
+.proj-flip .proj-media {
+  order: 2;
+}
+
+.proj-media {
+  position: relative;
+}
+.proj-glow {
+  position: absolute;
+  inset: 8% 4%;
+  background: var(--accent);
+  filter: blur(90px);
+  opacity: 0.22;
+  border-radius: 50%;
+  transition: opacity 0.6s;
+}
+.proj:hover .proj-glow {
+  opacity: 0.4;
+}
+
+.browser {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+  background: #0b0d1a;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out, border-color 0.4s, box-shadow 0.4s;
+  will-change: transform;
+}
+.browser:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.55),
+    0 0 60px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.browser .spot {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+.browser:hover .spot {
+  opacity: 1;
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--line);
+}
+.browser-bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.browser-bar span {
+  flex: 1;
+  margin-left: 12px;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dim);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.browser-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 1.2s var(--ease);
+}
+.browser:hover .browser-shot img {
+  transform: scale(1.06);
+}
+
+.proj-index {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 5.6rem;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 70%, transparent);
+  opacity: 0.8;
+}
+.proj-kind {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.proj-title {
+  margin: 8px 0 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.proj-desc {
+  color: var(--muted);
+}
+.proj-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 24px 0 30px;
+}
+.proj-tech li {
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.proj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.proj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+}
+.proj-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.proj-btn-main {
+  background: var(--accent);
+  color: #05060d;
+  border-color: transparent;
+}
+.proj-btn-main:hover {
+  background: #fff;
+}
+.proj-btn svg {
+  transition: transform 0.3s var(--ease);
+}
+.proj-btn-main:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 980px) {
+  .proj,
+  .proj-flip {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .proj-flip .proj-media {
+    order: 0;
+  }
+  .proj-list {
+    gap: 100px;
+  }
+  .proj-index {
+    font-size: 4rem;
+  }
+}
