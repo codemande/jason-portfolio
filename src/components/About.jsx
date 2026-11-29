@@ -72,7 +72,7 @@ export default function About() {
               <p className="bio-small">
                 I build and ship production web applications across React, Next.js, TypeScript, Node.js and PostgreSQL,
                 from insurance and commerce platforms at Mona Technologies to secure admin portals and recruitment systems for
-                clients in Nigeria and the UK. I am strong in authentication, role-based access and API design, and I use AI
+                clients and teams around the world. I am strong in authentication, role-based access and API design, and I use AI
                 tooling every day to design, review and debug faster.
               </p>
             </div>

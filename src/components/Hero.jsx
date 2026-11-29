@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "../data";
@@ -29,10 +30,17 @@ export default function Hero({ ready }) {
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 700], [0, 120]);
   const fade = useTransform(scrollY, [0, 600], [1, 0]);
+  const [wide, setWide] = useState(() => window.matchMedia("(min-width: 981px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 981px)");
+    const on = () => setWide(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   return (
     <section className="hero" id="top">
-      <motion.div className="hero-inner container" style={{ y, opacity: fade }}>
+      <motion.div className="hero-inner container" style={wide ? { y, opacity: fade } : undefined}>
         <motion.div className="hero-copy" variants={container} initial="hidden" animate={ready ? "show" : "hidden"}>
           <motion.div variants={rise} className="hero-badge">
             <span className="pulse-dot" />

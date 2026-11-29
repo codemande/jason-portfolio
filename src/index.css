@@ -42,6 +42,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -51,6 +54,8 @@ body {
   font-size: 16px;
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -198,5 +203,18 @@ button {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Touch devices: no pointer tilt (it sticks after a tap) */
+@media (hover: none) {
+  .tilt,
+  .browser,
+  .client {
+    transform: none !important;
+  }
+  .btn,
+  .nav-cta {
+    transform: none !important;
   }
 }

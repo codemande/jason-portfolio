@@ -13,7 +13,7 @@ export const profile = {
     "API and Database Architect",
   ],
   subhead:
-    "Software engineer building production-grade web platforms with React, Next.js, Node.js and PostgreSQL. Secure by design, fast by default, shipped for real users in Nigeria and the UK.",
+    "Software engineer building production-grade web platforms with React, Next.js, Node.js and PostgreSQL. Secure by design, fast by default, shipped for real users and ready to work with teams anywhere in the world.",
   photo: "/profile.webp",
   logo: "/logo.webp",
 };
@@ -36,7 +36,7 @@ export const navLinks = [
 export const stats = [
   { value: 2, suffix: "+", label: "Years shipping to production" },
   { value: 5, suffix: "", label: "Live products worked on at Mona" },
-  { value: 2, suffix: "", label: "Countries served: Nigeria and UK" },
+  { value: 3, suffix: "", label: "Layers owned: interface, API, database" },
   { value: 100, suffix: "%", label: "Of delivered features in live use" },
 ];
 
@@ -100,7 +100,7 @@ export const experience = [
     role: "Freelance Full-Stack Developer",
     org: "Self-employed, Abuja",
     points: [
-      "Independent web development for clients in Nigeria and the UK, open to clients worldwide.",
+      "Independent web development for clients and teams anywhere in the world, delivered remotely.",
       "End to end delivery: interface, API, database and cloud deployment.",
     ],
   },
