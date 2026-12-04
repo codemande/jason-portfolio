@@ -21,7 +21,8 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const done = useCallback(() => setLoading(false), []);
 
-  // Theme: follow the device setting by default, remember an explicit choice.
+  // Theme: always follow the device setting. A manual toggle only overrides it for this tab
+  // (sessionStorage), so a new visit starts from the device setting again.
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function App() {
     const mq = window.matchMedia("(prefers-color-scheme: light)");
     const onChange = (e) => {
       try {
-        if (localStorage.getItem("theme")) return;
+        if (sessionStorage.getItem("theme")) return;
       } catch {
         /* ignore */
       }
@@ -50,7 +51,9 @@ export default function App() {
     setTheme((t) => {
       const next = t === "dark" ? "light" : "dark";
       try {
-        localStorage.setItem("theme", next);
+        const device = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (next === device) sessionStorage.removeItem("theme");
+        else sessionStorage.setItem("theme", next);
       } catch {
         /* ignore */
       }

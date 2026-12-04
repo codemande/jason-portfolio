@@ -6,7 +6,7 @@ Built with React, Vite and hand-written CSS. It features a WebGL shader backgrou
 
 ## Highlights
 
-- **Themes:** dark and light modes. The device setting is the default, with a manual toggle in the navbar and the command palette. The choice is saved in `localStorage` and applied before first paint to avoid a flash.
+- **Themes:** dark and light modes. The device setting is the default, with a manual toggle in the navbar and the command palette. A manual choice lasts for the current tab only, so each new visit starts from the device setting. The theme is applied before first paint to avoid a flash.
 - **WebGL background:** a GLSL aurora shader that reacts to pointer and scroll, adapts to the active theme, and pauses when the tab is hidden.
 - **Motion:** boot-sequence preloader, text scramble reveal, typewriter role line, animated counters, 3D tilt cards with spotlight, scroll-driven process timeline, and a logo marquee of the core stack.
 - **Interaction:** custom magnetic cursor (disabled on touch devices), magnetic buttons, scroll progress bar, and a Ctrl/Cmd + K command palette for navigation, copying the email address and opening projects.
