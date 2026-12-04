@@ -21,7 +21,6 @@ export const profile = {
 export const socials = [
   { id: "github", label: "GitHub", url: "https://github.com/codemande" },
   { id: "linkedin", label: "LinkedIn", url: "https://linkedin.com/in/jasontheugoh" },
-  { id: "x", label: "X", url: "https://x.com/jasontheugoh" },
   { id: "mail", label: "Email", url: "mailto:jasontheugoh@gmail.com" },
 ];
 

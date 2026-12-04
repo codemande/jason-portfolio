@@ -4,7 +4,6 @@ import emailjs from "emailjs-com";
 import { Mail, MapPin, Send } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { FiLinkedin } from "react-icons/fi";
-import { RiTwitterXLine } from "react-icons/ri";
 import { profile, socials } from "../data";
 import { useMagnetic } from "../hooks";
 import "./Contact.css";
@@ -14,7 +13,7 @@ const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_7i70qbd";
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_pt85wgk";
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "KfM5YRwLFfrZ4Oxbw";
 
-const icons = { github: TbBrandGithub, linkedin: FiLinkedin, x: RiTwitterXLine, mail: Mail };
+const icons = { github: TbBrandGithub, linkedin: FiLinkedin, mail: Mail };
 
 export default function Contact() {
   const formRef = useRef(null);

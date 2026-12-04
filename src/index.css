@@ -223,3 +223,15 @@ button {
     transform: none !important;
   }
 }
+
+/* Hide the page scrollbar (scrolling itself still works with wheel, touch and keyboard) */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
