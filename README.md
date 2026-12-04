@@ -1,40 +1,93 @@
-# Jason Ugoh Portfolio (v2)
+# Jason Ugoh | Portfolio
 
-React + Vite + CSS, with a GLSL WebGL shader background and Framer Motion.
+Personal portfolio of Jason Ugoh, a software engineer building production-grade web platforms with React, Next.js, Node.js and PostgreSQL.
 
-## Run it
+Built with React, Vite and hand-written CSS. It features a WebGL shader background, motion design with Framer Motion, and dark and light themes.
 
-    npm install
-    npm run dev
+## Highlights
 
-Open the local URL Vite prints (usually http://localhost:5173).
+- **Themes:** dark and light modes. The device setting is the default, with a manual toggle in the navbar and the command palette. The choice is saved in `localStorage` and applied before first paint to avoid a flash.
+- **WebGL background:** a GLSL aurora shader that reacts to pointer and scroll, adapts to the active theme, and pauses when the tab is hidden.
+- **Motion:** boot-sequence preloader, text scramble reveal, typewriter role line, animated counters, 3D tilt cards with spotlight, scroll-driven process timeline, and a logo marquee of the core stack.
+- **Interaction:** custom magnetic cursor (disabled on touch devices), magnetic buttons, scroll progress bar, and a Ctrl/Cmd + K command palette for navigation, copying the email address and opening projects.
+- **Contact form:** floating-label form sending through EmailJS.
+- **Accessibility and performance:** honors `prefers-reduced-motion`, responsive from small phones to large desktops, and the shader renders at reduced resolution.
 
-## Build for production
+## Tech stack
 
-    npm run build
-    npm run preview
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, Vite 7 |
+| Styling | Plain CSS with custom properties for theming |
+| Motion | Framer Motion, GLSL (WebGL) |
+| Icons | lucide-react, react-icons |
+| Email | EmailJS |
 
-## Edit your content
+## Getting started
 
-All text, projects, skills, stats and links live in `src/data.js`.
-Replace project screenshots in `public/` (keep the file names or update `data.js`).
+Requires Node.js 18 or later.
 
-## Contact form
+```bash
+npm install
+npm run dev
+```
 
-EmailJS keys fall back to your existing ones. To override, create `.env`:
+Vite prints the local address, usually http://localhost:5173.
 
-    VITE_EMAILJS_SERVICE_ID=...
-    VITE_EMAILJS_TEMPLATE_ID=...
-    VITE_EMAILJS_PUBLIC_KEY=...
+### Scripts
 
-## Features
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create the production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-- Your eagle logo (transparent PNG-quality WebP) in nav, loader, footer and favicon
-- WebGL aurora shader background (GLSL), pointer reactive, pauses when the tab is hidden
-- Boot-sequence preloader, text scramble name reveal, typewriter role line
-- Custom magnetic cursor, magnetic buttons, scroll progress bar
-- 3D tilt cards with spotlight glow, animated counters, scrolling tech marquee
-- Cmd/Ctrl + K command palette (navigate, copy email, open projects)
-- Scroll-driven process timeline, floating-label contact form
-- Dark and light themes: follows the device setting by default, sun/moon toggle (also in the command palette), choice saved in localStorage, shader and colors cross-fade
-- Respects prefers-reduced-motion, mobile responsive, touch devices skip the custom cursor
+## Project structure
+
+```
+public/                 Images, logo and favicon
+src/
+  data.js               All content: profile, links, experience, projects, process
+  hooks.js              Shared hooks (scramble, typewriter, count-up, tilt, magnetic)
+  index.css             Design tokens and base styles (dark theme)
+  theme.css             Light theme overrides
+  App.jsx               Layout, theme state and page composition
+  components/           Sections and UI pieces, each with its own CSS file
+```
+
+## Editing content
+
+All text, projects, stats and links live in `src/data.js`. Project screenshots are in `public/`. Keep the file names, or update the matching paths in `data.js`.
+
+## Theming
+
+Colors are CSS custom properties. Dark values are defined in `src/index.css`, and light overrides are scoped under `[data-theme="light"]` in `src/theme.css`. To adjust the light palette, change the tokens at the top of `theme.css`. The shader reads the active theme through the `data-theme` attribute on the `html` element.
+
+## Contact form configuration
+
+The form works out of the box with the bundled EmailJS settings. To use your own, create a `.env` file in the project root:
+
+```bash
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+Restart the dev server after changing environment variables.
+
+## Deployment
+
+The site is a static build and works on any static host. On Vercel or Netlify, use the following settings:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+
+After a deploy, hard-refresh the browser to clear cached assets.
+
+## Contact
+
+Jason Ugoh, Abuja, Nigeria. Open to projects with teams anywhere in the world.
+
+- Email: jasontheugoh@gmail.com
+- GitHub: https://github.com/codemande
+- LinkedIn: https://linkedin.com/in/jasontheugoh
