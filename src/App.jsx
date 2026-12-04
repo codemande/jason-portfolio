@@ -32,16 +32,33 @@ export default function App() {
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = (e) => {
+    const sync = () => setTheme(mq.matches ? "light" : "dark");
+    // A change of the device setting always wins over an earlier manual toggle.
+    const onChange = () => {
+      try {
+        sessionStorage.removeItem("theme");
+      } catch {
+        /* ignore */
+      }
+      sync();
+    };
+    // Fallback for browsers that skip the change event while the tab is in the background.
+    const onVisible = () => {
       try {
         if (sessionStorage.getItem("theme")) return;
       } catch {
         /* ignore */
       }
-      setTheme(e.matches ? "light" : "dark");
+      sync();
     };
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    window.addEventListener("focus", onVisible);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      mq.removeEventListener("change", onChange);
+      window.removeEventListener("focus", onVisible);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   const toggleTheme = useCallback(() => {
