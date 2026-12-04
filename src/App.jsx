@@ -14,11 +14,49 @@ import Projects from "./components/Projects";
 import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import "./theme.css";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [palette, setPalette] = useState(false);
   const done = useCallback(() => setLoading(false), []);
+
+  // Theme: follow the device setting by default, remember an explicit choice.
+  const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4f7fc" : "#05060d");
+  }, [theme]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const onChange = (e) => {
+      try {
+        if (localStorage.getItem("theme")) return;
+      } catch {
+        /* ignore */
+      }
+      setTheme(e.matches ? "light" : "dark");
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    const root = document.documentElement;
+    root.classList.add("theme-anim");
+    setTimeout(() => root.classList.remove("theme-anim"), 650);
+    setTheme((t) => {
+      const next = t === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
 
   // Cmd/Ctrl + K toggles the command palette.
   useEffect(() => {
@@ -41,8 +79,8 @@ export default function App() {
 
       <AnimatePresence>{loading && <Preloader key="pre" onDone={done} />}</AnimatePresence>
 
-      <Navbar onOpenPalette={() => setPalette(true)} />
-      <CommandPalette open={palette} onClose={() => setPalette(false)} />
+      <Navbar onOpenPalette={() => setPalette(true)} theme={theme} onToggleTheme={toggleTheme} />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
         <Hero ready={!loading} />

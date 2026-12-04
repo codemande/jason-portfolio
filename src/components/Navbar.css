@@ -74,7 +74,7 @@
 }
 .nav-link:hover,
 .nav-link.is-active {
-  color: #fff;
+  color: var(--text);
 }
 .nav-pill {
   position: absolute;
@@ -104,14 +104,14 @@
   transition: color 0.3s, border-color 0.3s;
 }
 .nav-cmd:hover {
-  color: #fff;
+  color: var(--text);
   border-color: var(--cyan);
 }
 .nav-cta {
   padding: 10px 22px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #05060d;
+  color: var(--on-accent);
   border-radius: 999px;
   background: var(--grad);
   background-size: 160% 100%;
@@ -125,7 +125,7 @@
 
 .nav-burger {
   display: none;
-  color: #fff;
+  color: var(--text);
 }
 
 .nav-mobile {
@@ -163,7 +163,7 @@
   }
   .nav-mobile button:hover {
     background: var(--surface-2);
-    color: #fff;
+    color: var(--text);
   }
 }
 

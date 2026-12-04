@@ -36,4 +36,5 @@ EmailJS keys fall back to your existing ones. To override, create `.env`:
 - 3D tilt cards with spotlight glow, animated counters, scrolling tech marquee
 - Cmd/Ctrl + K command palette (navigate, copy email, open projects)
 - Scroll-driven process timeline, floating-label contact form
+- Dark and light themes: follows the device setting by default, sun/moon toggle (also in the command palette), choice saved in localStorage, shader and colors cross-fade
 - Respects prefers-reduced-motion, mobile responsive, touch devices skip the custom cursor

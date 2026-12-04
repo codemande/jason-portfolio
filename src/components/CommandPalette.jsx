@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Copy, ExternalLink, FolderGit2, Mail, Search, User, Workflow } from "lucide-react";
+import { ArrowRight, Copy, ExternalLink, FolderGit2, Mail, Moon, Search, Sun, User, Workflow } from "lucide-react";
 import { profile, projects, socials } from "../data";
 import "./CommandPalette.css";
 
-export default function CommandPalette({ open, onClose }) {
+export default function CommandPalette({ open, onClose, theme, onToggleTheme }) {
   const [q, setQ] = useState("");
   const [idx, setIdx] = useState(0);
   const [toast, setToast] = useState("");
@@ -19,6 +19,12 @@ export default function CommandPalette({ open, onClose }) {
       { group: "Navigate", label: "Selected work", icon: FolderGit2, run: scrollTo("projects") },
       { group: "Navigate", label: "How I work", icon: Workflow, run: scrollTo("process") },
       { group: "Navigate", label: "Contact", icon: Mail, run: scrollTo("contact") },
+      {
+        group: "Actions",
+        label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+        icon: theme === "dark" ? Sun : Moon,
+        run: onToggleTheme,
+      },
       {
         group: "Actions",
         label: "Copy email address",
@@ -48,7 +54,7 @@ export default function CommandPalette({ open, onClose }) {
     ];
     const needle = q.trim().toLowerCase();
     return needle ? base.filter((i) => `${i.label} ${i.hint || ""} ${i.group}`.toLowerCase().includes(needle)) : base;
-  }, [q]);
+  }, [q, theme]);
 
   useEffect(() => {
     if (open) {

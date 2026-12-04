@@ -6,7 +6,7 @@
 }
 
 .proj {
-  --accent: var(--cyan);
+  --accent: var(--acc, var(--cyan));
   display: grid;
   grid-template-columns: 1.25fr 0.9fr;
   gap: 64px;

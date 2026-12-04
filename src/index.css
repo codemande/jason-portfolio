@@ -22,6 +22,11 @@
     rgba(242, 193, 78, 0.12)
   );
 
+  --on-accent: #05060d;
+  --glow-a: rgba(0, 229, 255, 0.4);
+  --glow-b: rgba(168, 85, 247, 0.4);
+  color-scheme: dark;
+
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;

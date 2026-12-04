@@ -1,0 +1,287 @@
+/* ===== Light theme: bright, professional, elegant (navy, royal blue, champagne gold) ===== */
+
+[data-theme="light"] {
+  --bg: #f6f9fe;
+  --bg-2: #ffffff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-2: rgba(255, 255, 255, 0.96);
+  --line: rgba(15, 35, 80, 0.1);
+  --line-strong: rgba(15, 35, 80, 0.2);
+  --text: #0b1b3a;
+  --muted: #4a5a7d;
+  --dim: #6b7a99;
+
+  --cyan: #1e4fd8;
+  --violet: #3a5bd9;
+  --magenta: #a9730f;
+  --lime: #12a150;
+
+  --grad: linear-gradient(110deg, #16337f 0%, #1e5bd8 52%, #0b8fb5 100%);
+  --grad-soft: linear-gradient(135deg, rgba(30, 91, 216, 0.09), rgba(11, 143, 181, 0.08));
+
+  --on-accent: #ffffff;
+  --glow-a: rgba(29, 78, 216, 0.28);
+  --glow-b: rgba(11, 143, 181, 0.22);
+  color-scheme: light;
+}
+
+/* Smooth cross-fade while switching */
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease,
+    box-shadow 0.5s ease,
+    fill 0.5s ease !important;
+}
+
+[data-theme="light"] .noise {
+  opacity: 0.025;
+}
+[data-theme="light"] ::selection {
+  background: #1d4ed8;
+}
+
+/* Cards and glass */
+[data-theme="light"] .glass {
+  box-shadow: 0 10px 40px rgba(20, 40, 90, 0.07), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+[data-theme="light"] .spot {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(29, 78, 216, 0.1), rgba(184, 128, 26, 0.06) 45%, transparent 72%);
+}
+
+/* Background layers */
+[data-theme="light"] .shader-grid {
+  background-image:
+    linear-gradient(rgba(15, 35, 80, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 35, 80, 0.028) 1px, transparent 1px);
+}
+[data-theme="light"] .shader-canvas.shader-fallback {
+  background:
+    radial-gradient(60% 50% at 20% 10%, rgba(29, 78, 216, 0.16), transparent 60%),
+    radial-gradient(50% 50% at 85% 25%, rgba(11, 143, 181, 0.12), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, rgba(30, 91, 216, 0.1), transparent 60%),
+    var(--bg);
+}
+
+/* Navbar */
+[data-theme="light"] .nav-scrolled {
+  background: rgba(244, 247, 252, 0.8);
+}
+[data-theme="light"] .nav-logo-img {
+  filter: drop-shadow(0 2px 8px rgba(15, 35, 80, 0.35));
+}
+[data-theme="light"] .nav-logo:hover .nav-logo-img {
+  filter: drop-shadow(0 4px 14px rgba(184, 128, 26, 0.5));
+}
+[data-theme="light"] .nav-links {
+  box-shadow: 0 6px 24px rgba(20, 40, 90, 0.06);
+}
+[data-theme="light"] .nav-pill {
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(20, 40, 90, 0.1);
+}
+[data-theme="light"] .nav-cta:hover {
+  box-shadow: 0 8px 26px rgba(29, 78, 216, 0.35);
+}
+[data-theme="light"] .nav-mobile {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* Hero */
+[data-theme="light"] .btn-primary {
+  box-shadow: 0 10px 34px rgba(29, 78, 216, 0.3);
+}
+[data-theme="light"] .btn-primary:hover {
+  box-shadow: 0 14px 44px rgba(29, 78, 216, 0.42);
+}
+[data-theme="light"] .btn-ghost {
+  background: rgba(255, 255, 255, 0.8);
+}
+[data-theme="light"] .btn-ghost:hover {
+  box-shadow: 0 10px 30px rgba(29, 78, 216, 0.14);
+}
+[data-theme="light"] .orbit {
+  border-color: rgba(15, 35, 80, 0.16);
+}
+[data-theme="light"] .chip {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 40px rgba(20, 40, 90, 0.14);
+}
+/* The code window stays dark in both themes, so restore the dark palette inside it */
+[data-theme="light"] .terminal {
+  --text: #eef1ff;
+  --muted: #9aa3c7;
+  --dim: #6c7498;
+  --cyan: #00e5ff;
+  --magenta: #f2c14e;
+  --lime: #b6ff3b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 80px rgba(15, 27, 58, 0.35), 0 0 70px rgba(79, 70, 229, 0.16);
+}
+
+/* Marquee */
+[data-theme="light"] .marquee {
+  background: rgba(255, 255, 255, 0.55);
+}
+[data-theme="light"] .marquee-item {
+  -webkit-text-stroke-color: rgba(11, 27, 58, 0.34);
+}
+[data-theme="light"] .marquee-item:hover {
+  -webkit-text-stroke-color: transparent;
+}
+
+/* About */
+[data-theme="light"] .skill {
+  background: #fff;
+}
+[data-theme="light"] .skill:hover {
+  background: rgba(29, 78, 216, 0.06);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.14);
+}
+
+/* Projects */
+[data-theme="light"] .proj {
+  --accent: color-mix(in srgb, var(--acc, #1d4ed8) 58%, #0b1b3a);
+}
+[data-theme="light"] .proj-glow {
+  opacity: 0.18;
+  filter: blur(80px);
+  background: var(--acc, #1d4ed8);
+}
+[data-theme="light"] .proj:hover .proj-glow {
+  opacity: 0.3;
+}
+[data-theme="light"] .browser {
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(20, 40, 90, 0.18);
+}
+[data-theme="light"] .browser-bar {
+  background: #eef2f9;
+}
+[data-theme="light"] .browser-bar i {
+  background: rgba(15, 35, 80, 0.18);
+}
+[data-theme="light"] .browser-bar span {
+  background: #fff;
+  color: var(--muted);
+}
+[data-theme="light"] .proj-tech li {
+  background: #fff;
+}
+[data-theme="light"] .proj-btn {
+  background: #fff;
+}
+[data-theme="light"] .proj-btn-main {
+  background: var(--accent);
+  color: #fff;
+}
+[data-theme="light"] .proj-btn-main:hover {
+  background: var(--text);
+}
+
+/* Experience */
+[data-theme="light"] .role-period {
+  color: #8a5a06;
+}
+
+/* Process */
+[data-theme="light"] .step-node {
+  box-shadow: 0 0 0 6px var(--bg), 0 6px 20px rgba(29, 78, 216, 0.14);
+}
+
+/* Contact */
+[data-theme="light"] .contact-aura {
+  opacity: 0.16;
+}
+[data-theme="light"] .field input,
+[data-theme="light"] .field textarea {
+  background: #fff;
+}
+[data-theme="light"] .field input:focus,
+[data-theme="light"] .field textarea:focus {
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+}
+[data-theme="light"] .contact-social a {
+  background: #fff;
+}
+[data-theme="light"] .contact-social a:hover {
+  background: rgba(29, 78, 216, 0.06);
+  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.16);
+}
+
+/* Footer */
+[data-theme="light"] .footer-big {
+  background: linear-gradient(180deg, rgba(11, 27, 58, 0.2), rgba(11, 27, 58, 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme="light"] .footer-logo {
+  filter: drop-shadow(0 4px 14px rgba(15, 35, 80, 0.3));
+}
+
+/* Command palette */
+[data-theme="light"] .cmd-overlay {
+  background: rgba(15, 27, 58, 0.32);
+}
+[data-theme="light"] .cmd-box {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 40px 100px rgba(15, 27, 58, 0.28);
+}
+
+/* Preloader */
+[data-theme="light"] .preloader {
+  background:
+    radial-gradient(50% 40% at 50% 40%, rgba(30, 91, 216, 0.1), transparent 70%),
+    #f4f7fc;
+}
+[data-theme="light"] .preloader-logo {
+  filter: drop-shadow(0 8px 24px rgba(15, 35, 80, 0.35));
+  animation: logoIn 1.1s var(--ease) both;
+}
+
+/* Cursor */
+[data-theme="light"] .cursor-dot::after {
+  background: #0b1b3a;
+  box-shadow: 0 0 12px rgba(29, 78, 216, 0.6);
+}
+[data-theme="light"] .cursor-ring::after {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+[data-theme="light"] .cursor-ring.is-hover::after {
+  background: rgba(29, 78, 216, 0.1);
+  border-color: #1d4ed8;
+}
+
+/* Scrollbar */
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#16337f, #1e5bd8);
+}
+
+[data-theme="light"] .terminal {
+  background: rgba(11, 16, 36, 0.97);
+}
+[data-theme="light"] .contact-aura {
+  opacity: 0.09;
+}
+
+/* Marquee in light mode: white tiles, soft shadows, slightly deeper yellow for legibility */
+[data-theme="light"] .marquee {
+  background: rgba(255, 255, 255, 0.5);
+}
+[data-theme="light"] .marquee-item {
+  background: #fff;
+  opacity: 0.95;
+  box-shadow: 0 6px 18px rgba(20, 40, 90, 0.07);
+}
+[data-theme="light"] .marquee-item:hover {
+  box-shadow: 0 16px 36px rgba(20, 40, 90, 0.16);
+}
+[data-theme="light"] .marquee-item[title="JavaScript"] { --brand: #d4b000; }
+[data-theme="light"] .marquee-item[title="React"] { --brand: #1fb6e0; }

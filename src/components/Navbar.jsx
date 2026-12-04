@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Command, Menu, X } from "lucide-react";
 import { navLinks, profile } from "../data";
+import ThemeToggle from "./ThemeToggle";
 import "./Navbar.css";
 
-export default function Navbar({ onOpenPalette }) {
+export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -67,6 +68,7 @@ export default function Navbar({ onOpenPalette }) {
             <Command size={14} />
             <span>{isMac ? "Cmd" : "Ctrl"} K</span>
           </button>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button className="nav-cta" onClick={() => go("contact")}>
             Hire me
           </button>

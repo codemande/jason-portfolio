@@ -14,6 +14,7 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
 uniform float uScroll;
+uniform float uLight;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
 
@@ -65,7 +66,17 @@ void main(){
   float vig = smoothstep(1.25, 0.2, length(uv - 0.5) * 1.4);
   outc *= mix(0.55, 1.0, vig);
 
-  gl_FragColor = vec4(outc, 1.0);
+  // Light theme: pale pearl base with soft blue, indigo and champagne washes.
+  vec3 lbase = vec3(0.965, 0.977, 0.995);
+  vec3 lcol = mix(vec3(0.36, 0.62, 1.0), vec3(0.27, 0.72, 0.92), smoothstep(0.2, 0.7, f));
+  lcol = mix(lcol, vec3(0.62, 0.70, 1.0), smoothstep(0.55, 1.0, r.x * f * 1.7));
+  float li = smoothstep(0.2, 0.9, f) * 0.5;
+  li *= 0.55 + 0.45 * smoothstep(0.0, 1.0, 1.0 - uv.y);
+  li += exp(-md * 4.0) * 0.10;
+  vec3 louts = mix(lbase, lcol, li * 0.42);
+  louts = mix(louts, lbase, (1.0 - vig) * 0.45);
+
+  gl_FragColor = vec4(mix(outc, louts, uLight), 1.0);
 }
 `;
 
@@ -114,6 +125,9 @@ export default function ShaderBackground() {
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uMouse = gl.getUniformLocation(prog, "uMouse");
     const uScroll = gl.getUniformLocation(prog, "uScroll");
+    const uLight = gl.getUniformLocation(prog, "uLight");
+    const targetLight = () => (document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0);
+    let light = targetLight();
 
     // Render at reduced resolution: the effect is soft, so it costs almost nothing.
     const SCALE = 0.5;
@@ -153,11 +167,21 @@ export default function ShaderBackground() {
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       gl.uniform1f(uTime, (now - t0) / 1000 + 20);
       gl.uniform2f(uMouse, mouse.x, mouse.y);
+      light += (targetLight() - light) * 0.1;
+      gl.uniform1f(uLight, light);
       gl.uniform1f(uScroll, window.scrollY / Math.max(1, window.innerHeight));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!reduced && visible) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
+
+    const mo = new MutationObserver(() => {
+      if (reduced) {
+        light = targetLight();
+        draw(performance.now());
+      }
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const onVis = () => {
       visible = !document.hidden;
@@ -170,6 +194,7 @@ export default function ShaderBackground() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);
+      mo.disconnect();
     };
   }, []);
 

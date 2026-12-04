@@ -120,7 +120,7 @@
   will-change: transform;
 }
 .btn-primary {
-  color: #05060d;
+  color: var(--on-accent);
   background: var(--grad);
   background-size: 180% 100%;
   box-shadow: 0 10px 40px rgba(168, 85, 247, 0.35);
@@ -130,7 +130,7 @@
   box-shadow: 0 14px 56px rgba(0, 229, 255, 0.45);
 }
 .btn-ghost {
-  color: #fff;
+  color: var(--text);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   backdrop-filter: blur(12px);

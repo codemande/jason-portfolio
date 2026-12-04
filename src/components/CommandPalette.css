@@ -36,7 +36,7 @@
   border: 0;
   outline: 0;
   font-size: 1.02rem;
-  color: #fff;
+  color: var(--text);
 }
 .cmd-search input::placeholder {
   color: var(--dim);
@@ -91,7 +91,7 @@
 }
 .cmd-item.is-sel {
   background: var(--grad-soft);
-  color: #fff;
+  color: var(--text);
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 .cmd-item.is-sel .cmd-arrow {
@@ -123,6 +123,6 @@
   border-radius: 999px;
   font-size: 0.82rem;
   background: var(--grad);
-  color: #05060d;
+  color: var(--on-accent);
   font-weight: 600;
 }

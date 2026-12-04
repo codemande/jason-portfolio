@@ -12,7 +12,7 @@ function Project({ p, flip }) {
   return (
     <motion.article
       className={`proj ${flip ? "proj-flip" : ""}`}
-      style={{ "--accent": p.accent }}
+      style={{ "--acc": p.accent }}
       initial={{ opacity: 0, y: 70 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
