@@ -10,6 +10,7 @@ Built with React, Vite and hand-written CSS. It features a WebGL shader backgrou
 - **WebGL background:** a GLSL aurora shader that reacts to pointer and scroll, adapts to the active theme, and pauses when the tab is hidden.
 - **Motion:** boot-sequence preloader, text scramble reveal, typewriter role line, animated counters, 3D tilt cards with spotlight, scroll-driven process timeline, and a logo marquee of the core stack.
 - **Interaction:** custom magnetic cursor (disabled on touch devices), magnetic buttons, scroll progress bar, and a Ctrl/Cmd + K command palette for navigation, copying the email address and opening projects.
+- **Case studies:** project pages at `/work/<slug>` with overview, features, screenshots, engineering decisions, architecture, testing and honest limits. Eagle Store is the first.
 - **Contact form:** floating-label form sending through EmailJS.
 - **Accessibility and performance:** honors `prefers-reduced-motion`, responsive from small phones to large desktops, and the shader renders at reduced resolution.
 
@@ -17,7 +18,7 @@ Built with React, Vite and hand-written CSS. It features a WebGL shader backgrou
 
 | Area | Tools |
 | --- | --- |
-| Framework | React 19, Vite 7 |
+| Framework | React 19, Vite 7, React Router 7 |
 | Styling | Plain CSS with custom properties for theming |
 | Motion | Framer Motion, GLSL (WebGL) |
 | Icons | lucide-react, react-icons |
@@ -46,18 +47,20 @@ Vite prints the local address, usually http://localhost:5173.
 
 ```
 public/                 Images, logo and favicon
+  work/<slug>/          Case study screenshots
+vercel.json             SPA rewrite so deep links like /work/eagle-store work
 src/
   data.js               All content: profile, links, experience, projects, process
   hooks.js              Shared hooks (scramble, typewriter, count-up, tilt, magnetic)
   index.css             Design tokens and base styles (dark theme)
   theme.css             Light theme overrides
-  App.jsx               Layout, theme state and page composition
+  App.jsx               Layout, routes, theme state and page composition
   components/           Sections and UI pieces, each with its own CSS file
 ```
 
 ## Editing content
 
-All text, projects, stats and links live in `src/data.js`. Project screenshots are in `public/`. Keep the file names, or update the matching paths in `data.js`.
+All text, projects, stats and links live in `src/data.js`. A project gets its own page when it has a `slug` and a `caseStudy` object (see Eagle Store for the shape); put its screenshots in `public/work/<slug>/`. Project screenshots are in `public/`. Keep the file names, or update the matching paths in `data.js`.
 
 ## Theming
 
@@ -81,6 +84,8 @@ The site is a static build and works on any static host. On Vercel or Netlify, u
 
 - Build command: `npm run build`
 - Output directory: `dist`
+
+`vercel.json` rewrites every path to `index.html`, so direct links to case studies work on Vercel. On Netlify, add a `_redirects` file containing `/* /index.html 200`.
 
 After a deploy, hard-refresh the browser to clear cached assets.
 

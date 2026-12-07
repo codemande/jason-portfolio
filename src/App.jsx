@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import ShaderBackground from "./components/ShaderBackground";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
@@ -14,7 +15,22 @@ import Projects from "./components/Projects";
 import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import CaseStudy from "./components/CaseStudy";
 import "./theme.css";
+
+// Scroll to the top on every page change, or to a requested home section.
+function ScrollManager() {
+  const { pathname, state } = useLocation();
+  useEffect(() => {
+    const id = state && state.scrollTo;
+    if (id) {
+      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 120);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, state]);
+  return null;
+}
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -102,15 +118,25 @@ export default function App() {
       <Navbar onOpenPalette={() => setPalette(true)} theme={theme} onToggleTheme={toggleTheme} />
       <CommandPalette open={palette} onClose={() => setPalette(false)} theme={theme} onToggleTheme={toggleTheme} />
 
-      <main>
-        <Hero ready={!loading} />
-        <Marquee />
-        <About />
-        <Experience />
-        <Projects />
-        <Process />
-        <Contact />
-      </main>
+      <ScrollManager />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main>
+              <Hero ready={!loading} />
+              <Marquee />
+              <About />
+              <Experience />
+              <Projects />
+              <Process />
+              <Contact />
+            </main>
+          }
+        />
+        <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
       <Footer />
     </>
   );

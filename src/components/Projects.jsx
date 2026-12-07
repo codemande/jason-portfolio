@@ -1,9 +1,26 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { projects } from "../data";
 import { useTilt } from "../hooks";
 import "./Projects.css";
+
+function Frame({ p, tilt, children }) {
+  const cls = "browser tilt";
+  if (p.slug) {
+    return (
+      <Link to={`/work/${p.slug}`} className={cls} {...tilt} data-cursor aria-label={`Read the ${p.title} case study`}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={p.live} target="_blank" rel="noreferrer" className={cls} {...tilt} data-cursor aria-label={`Open ${p.title}`}>
+      {children}
+    </a>
+  );
+}
 
 function Project({ p, flip }) {
   const tilt = useTilt(6);
@@ -20,7 +37,7 @@ function Project({ p, flip }) {
     >
       <div className="proj-media">
         <div className="proj-glow" />
-        <a href={p.live} target="_blank" rel="noreferrer" className="browser tilt" {...tilt} data-cursor aria-label={`Open ${p.title}`}>
+        <Frame p={p} tilt={tilt}>
           <div className="spot" />
           <div className="browser-bar">
             <i />
@@ -31,7 +48,7 @@ function Project({ p, flip }) {
           <div className="browser-shot">
             <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
           </div>
-        </a>
+        </Frame>
       </div>
 
       <div className="proj-body">
@@ -52,10 +69,21 @@ function Project({ p, flip }) {
           ))}
         </ul>
         <div className="proj-links">
-          <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
-            Live site <ArrowUpRight size={17} />
-          </a>
-          {p.demo && (
+          {p.slug ? (
+            <>
+              <Link to={`/work/${p.slug}`} className="proj-btn proj-btn-main" data-cursor>
+                Case study <ArrowRight size={17} />
+              </Link>
+              <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+                Live site <ArrowUpRight size={17} />
+              </a>
+            </>
+          ) : (
+            <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
+              Live site <ArrowUpRight size={17} />
+            </a>
+          )}
+          {p.demo && !p.slug && (
             <a href={p.demo} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
               Admin demo
             </a>
@@ -84,7 +112,7 @@ export default function Projects() {
             Products that are <span className="grad-text">live</span>, not just concepts.
           </h2>
           <p className="section-lead">
-            Every project below is deployed and usable today. Open any browser frame to explore the real thing.
+            Every project below is deployed and usable today. Open a live site to try it, or read the case study for how it was built.
           </p>
         </motion.div>
 

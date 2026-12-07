@@ -145,6 +145,111 @@ export const projects = [
     github: "https://github.com/codemande/eagle-store.git",
     live: "https://eagle-store-bv6e.vercel.app/",
     demo: "https://eagle-store-bv6e.vercel.app/login?demo=1",
+    slug: "eagle-store",
+    caseStudy: {
+      tagline: "A complete plant store, from the first search to the delivered order, with the admin tools to run it.",
+      role: "Full-stack developer",
+      type: "Portfolio project",
+      status: "Live, Stripe in test mode",
+      stats: [
+        { value: 5, label: "Order states tracked", suffix: "" },
+        { value: 3, label: "Automated test layers", suffix: "" },
+        { value: 2, label: "Roles: shopper and admin", suffix: "" },
+      ],
+      overview: [
+        "Eagle Store covers the whole e-commerce flow instead of stopping at a catalogue and a cart. Shoppers can search and filter plants, read and leave reviews, keep a wishlist, pay through Stripe and follow their order. Store owners get a dashboard to manage products, orders and customer messages.",
+        "The focus was on the parts that make a shop trustworthy: prices the browser cannot tamper with, payments confirmed by the server, accounts with expiring links, and tests that run on every push.",
+      ],
+      features: [
+        {
+          title: "Shopping",
+          items: [
+            "Search, category and price filters, and sorting. Filters live in the URL, so any view can be bookmarked or shared.",
+            "Product pages with stock status, a quantity picker and a ratings summary.",
+            "Reviews from 1 to 5 stars, one per customer per product, with a verified-buyer badge.",
+            "Wishlist for guests and members. A guest wishlist is merged into the account on login.",
+          ],
+        },
+        {
+          title: "Orders and payments",
+          items: [
+            "Cart and validated checkout, with Stripe Checkout in test mode.",
+            "Order history and detail pages with status tracking: pending, paid, shipped, delivered and cancelled.",
+            "Transactional emails through Brevo for order confirmation and each status update.",
+          ],
+        },
+        {
+          title: "Accounts and support",
+          items: [
+            "Cookie-based authentication with access and refresh tokens.",
+            "Email verification and password reset with expiring links.",
+            "Contact form, a shopper inbox, and a floating support chat on every shop page.",
+          ],
+        },
+        {
+          title: "Admin dashboard",
+          items: [
+            "Revenue, orders and products at a glance.",
+            "Create, edit and delete products with drag-and-drop image upload.",
+            "Order management with filters, search and status updates.",
+            "A message inbox with replies that are emailed to the sender.",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          title: "Never trust the browser with a price",
+          body: "Prices and totals are always calculated on the server, and stock is checked there too, so editing a request in the browser cannot change what someone pays.",
+        },
+        {
+          title: "Confirm payments twice",
+          body: "Stripe payments are confirmed by a signed webhook and again when the shopper returns to the site. Without Stripe keys, a clearly labelled demo payment step keeps checkout working for reviewers.",
+        },
+        {
+          title: "Treat tokens as secrets",
+          body: "Sessions use httpOnly cookies. Verification links expire after 24 hours, password reset links are single use and expire after 20 minutes, and only a hash of each token is stored.",
+        },
+        {
+          title: "A demo admin that is safe to share",
+          body: "Anyone can open the admin dashboard without signing up. Every page works, but writes are rejected, customer details are masked and no emails are sent.",
+        },
+        {
+          title: "Email must never block a sale",
+          body: "Email failures are logged and never stop a sign-up, a payment or a status change. Order confirmations are sent once per order.",
+        },
+        {
+          title: "Support without noise",
+          body: "The contact form is rate limited and has a honeypot field. The support chat refreshes every 12 seconds while open, every minute while closed, and pauses in background tabs.",
+        },
+      ],
+      architecture: [
+        { name: "Client", detail: "React 19, Vite 7 and React Router 7, hosted on Vercel. API calls go through a Vercel proxy." },
+        { name: "API", detail: "Node.js and Express 5 on Render, with JWT auth, validation, Helmet and rate limiting." },
+        { name: "Data", detail: "Supabase PostgreSQL for data and Supabase Storage for product images." },
+        { name: "Services", detail: "Stripe Checkout for payments and the Brevo API for transactional email." },
+      ],
+      testing: {
+        intro:
+          "Every push and pull request runs lint, tests and a build in GitHub Actions. The tests need no database, keys or network, because they run the real Express app against an in-memory Supabase mock and a fake Brevo API.",
+        layers: [
+          { name: "API", tool: "node:test", covers: "Server-side pricing and stock, order access rules, role checks, reviews, the contact form, the inbox, sign-up and password reset, and the read-only demo admin." },
+          { name: "Components", tool: "Vitest and Testing Library", covers: "Cart behaviour, filters stored in the URL, form validation with accessible errors, toasts and the support chat." },
+          { name: "Browser", tool: "Playwright", covers: "A full run through shop, cart, login, checkout and the support chat." },
+        ],
+      },
+      limits: [
+        "Stripe runs in test mode, so no real money moves.",
+        "The API runs on a free Render plan, so the first request after a quiet spell can take up to a minute while it wakes up.",
+        "Free Supabase projects pause after about a week of inactivity.",
+      ],
+      gallery: [
+        { src: "/work/eagle-store/home.webp", alt: "Eagle Store home page in light mode", caption: "Home: hero, trust badges and trending products." },
+        { src: "/work/eagle-store/shop.webp", alt: "Eagle Store shop page with filters", caption: "Shop: search, category and price filters, and sorting." },
+        { src: "/work/eagle-store/shop-dark.webp", alt: "Eagle Store shop page in dark mode", caption: "Dark mode follows the device setting." },
+        { src: "/work/eagle-store/product.webp", alt: "Eagle Store product page with reviews", caption: "Product page with stock status, ratings and reviews." },
+        { src: "/work/eagle-store/admin-overview.webp", alt: "Eagle Store admin dashboard overview", caption: "Admin overview: revenue, orders and latest orders." },
+      ],
+    },
     accent: "#00e5ff",
   },
   {

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Copy, ExternalLink, FolderGit2, Mail, Moon, Search, Sun, User, Workflow } from "lucide-react";
 import { profile, projects, socials } from "../data";
+import { useGoSection } from "../hooks";
+import { useNavigate } from "react-router-dom";
 import "./CommandPalette.css";
 
 export default function CommandPalette({ open, onClose, theme, onToggleTheme }) {
@@ -10,7 +12,9 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
   const [toast, setToast] = useState("");
   const inputRef = useRef(null);
 
-  const scrollTo = (id) => () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const navigate = useNavigate();
+  const goSection = useGoSection();
+  const scrollTo = (id) => () => goSection(id);
 
   const items = useMemo(() => {
     const base = [
@@ -39,9 +43,9 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
       ...projects.map((p) => ({
         group: "Open project",
         label: p.title,
-        hint: p.kind,
+        hint: p.slug ? "Case study" : p.kind,
         icon: ExternalLink,
-        run: () => window.open(p.live, "_blank", "noopener"),
+        run: () => (p.slug ? navigate(`/work/${p.slug}`) : window.open(p.live, "_blank", "noopener")),
       })),
       ...socials
         .filter((s) => s.id !== "mail")
@@ -54,7 +58,7 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
     ];
     const needle = q.trim().toLowerCase();
     return needle ? base.filter((i) => `${i.label} ${i.hint || ""} ${i.group}`.toLowerCase().includes(needle)) : base;
-  }, [q, theme]);
+  }, [q, theme, goSection, navigate]);
 
   useEffect(() => {
     if (open) {

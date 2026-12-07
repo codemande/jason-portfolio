@@ -285,3 +285,19 @@ html.theme-anim *::after {
 }
 [data-theme="light"] .marquee-item[title="JavaScript"] { --brand: #d4b000; }
 [data-theme="light"] .marquee-item[title="React"] { --brand: #1fb6e0; }
+
+/* Case study pages in light mode */
+[data-theme="light"] .cs-shot {
+  background: #fff;
+  box-shadow: 0 30px 70px -28px rgba(20, 40, 90, 0.28);
+}
+[data-theme="light"] .cs-shot .browser-bar {
+  background: rgba(15, 35, 80, 0.04);
+}
+[data-theme="light"] .cs-shot .browser-bar i {
+  background: rgba(15, 35, 80, 0.2);
+}
+[data-theme="light"] .cs {
+  --acc: color-mix(in srgb, var(--acc-p, #1e5bd8) 58%, #0b1b3a);
+  --accent: var(--acc);
+}

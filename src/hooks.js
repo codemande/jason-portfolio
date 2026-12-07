@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useInView } from "framer-motion";
 
 export function usePrefersReducedMotion() {
@@ -173,4 +174,20 @@ export function useMagnetic(strength = 0.35) {
     };
   }, [strength, reduced]);
   return ref;
+}
+
+// Scroll to a section of the home page from anywhere, navigating home first if needed.
+export function useGoSection() {
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  return useCallback(
+    (id) => {
+      if (pathname === "/") {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate("/", { state: { scrollTo: id } });
+      }
+    },
+    [navigate, pathname]
+  );
 }

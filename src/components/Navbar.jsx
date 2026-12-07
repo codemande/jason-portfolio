@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Command, Menu, X } from "lucide-react";
 import { navLinks, profile } from "../data";
+import { useGoSection } from "../hooks";
+import { useLocation, useNavigate } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import "./Navbar.css";
 
@@ -9,6 +11,9 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const goSection = useGoSection();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -28,16 +33,17 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
+    if (pathname !== "/") setActive("");
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   const go = (id) => {
     setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    goSection(id);
   };
 
   const isMac = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform);
@@ -45,7 +51,7 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
   return (
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="nav-inner">
-        <button className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
+        <button className="nav-logo" onClick={() => (pathname === "/" ? window.scrollTo({ top: 0, behavior: "smooth" }) : navigate("/"))} aria-label="Back to top">
           <img className="nav-logo-img" src={profile.logo} alt="" width="52" height="48" />
           <span className="nav-logo-text">{profile.name}</span>
         </button>
