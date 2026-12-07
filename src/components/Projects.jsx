@@ -39,6 +39,13 @@ function Project({ p, flip }) {
         <div className="proj-kind">{p.kind}</div>
         <h3 className="proj-title">{p.title}</h3>
         <p className="proj-desc">{p.description}</p>
+        {p.highlights && (
+          <ul className="proj-points">
+            {p.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        )}
         <ul className="proj-tech">
           {p.tech.map((t) => (
             <li key={t}>{t}</li>
@@ -48,6 +55,11 @@ function Project({ p, flip }) {
           <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
             Live site <ArrowUpRight size={17} />
           </a>
+          {p.demo && (
+            <a href={p.demo} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+              Admin demo
+            </a>
+          )}
           <a href={p.github} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
             <TbBrandGithub size={18} /> Source
           </a>

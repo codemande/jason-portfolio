@@ -131,13 +131,20 @@ export const projects = [
     id: 1,
     index: "01",
     title: "Eagle Store",
-    kind: "E-commerce platform",
+    kind: "Full-stack e-commerce",
     description:
-      "A full-stack commerce experience with a RESTful product API, a persistent dynamic cart and image uploads through Cloudinary. The storefront is fast, fully responsive and deployed with the frontend on Vercel and the backend on Render.",
-    tech: ["React", "CSS", "Express", "MongoDB", "Cloudinary"],
+      "A plant store that covers the whole shopping journey: a filterable catalogue, reviews, wishlist, Stripe checkout, order tracking and transactional email, with an admin dashboard for products, orders and customer messages.",
+    highlights: [
+      "Prices are calculated on the server and Stripe payments are confirmed by webhook (test mode).",
+      "Cookie-based auth with refresh tokens, email verification and single-use password reset links.",
+      "Admin dashboard with image uploads, order status updates and a contact inbox, plus a read-only demo admin you can open without signing up.",
+      "Automated API, component and browser checkout tests run on every push through GitHub Actions.",
+    ],
+    tech: ["React", "Express", "Supabase", "Stripe", "Brevo", "Playwright"],
     image: "/project1.webp",
     github: "https://github.com/codemande/eagle-store.git",
     live: "https://eagle-store-bv6e.vercel.app/",
+    demo: "https://eagle-store-bv6e.vercel.app/login?demo=1",
     accent: "#00e5ff",
   },
   {
