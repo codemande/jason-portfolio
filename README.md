@@ -10,6 +10,10 @@ React 19 · Vite 7 · React Router 7 · Framer Motion · GLSL (WebGL) · Plain C
 
 [Live site](https://jason-portfolio-murex.vercel.app/) · [Features](#features) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Adding a case study](#adding-a-case-study) · [Deployment](#deployment)
 
+<p align="center">
+  <a href="https://github.com/codemande/jason-portfolio/actions/workflows/ci.yml"><img src="https://github.com/codemande/jason-portfolio/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+</p>
+
 </div>
 
 <p align="center"><img src="docs/screenshots/hero-dark.jpg" alt="Portfolio hero in dark mode" width="900" /></p>
