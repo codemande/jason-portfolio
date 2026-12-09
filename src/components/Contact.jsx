@@ -29,7 +29,7 @@ export default function Contact() {
         formRef.current.reset();
         setTimeout(() => setStatus("idle"), 6000);
       },
-      () => setStatus("error")
+      () => setStatus("error"),
     );
   };
 
@@ -50,8 +50,8 @@ export default function Contact() {
               Let us build something <span className="grad-text">remarkable</span>.
             </h2>
             <p className="section-lead">
-              Have a product to launch, a platform to scale or a team that needs a dependable engineer? Send a message and
-              I will reply within a day.
+              Have a product to launch, a platform to scale or a team that needs a dependable
+              engineer? Send a message and I will reply within a day.
             </p>
 
             <ul className="contact-meta">
@@ -69,7 +69,14 @@ export default function Contact() {
               {socials.map((s) => {
                 const Icon = icons[s.id];
                 return (
-                  <a key={s.id} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label} data-cursor>
+                  <a
+                    key={s.id}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    data-cursor
+                  >
                     <Icon size={20} />
                   </a>
                 );
@@ -91,14 +98,24 @@ export default function Contact() {
               <span>Tell me about your project</span>
             </label>
 
-            <button ref={btn} type="submit" className="btn btn-primary send" disabled={status === "sending"} data-cursor>
+            <button
+              ref={btn}
+              type="submit"
+              className="btn btn-primary send"
+              disabled={status === "sending"}
+              data-cursor
+            >
               {status === "sending" ? "Sending..." : "Send message"}
               <Send size={17} />
             </button>
 
             <div className="form-status" role="status" aria-live="polite">
-              {status === "sent" && <span className="ok">Message sent. I will be in touch shortly.</span>}
-              {status === "error" && <span className="bad">Something went wrong. Please email me directly.</span>}
+              {status === "sent" && (
+                <span className="ok">Message sent. I will be in touch shortly.</span>
+              )}
+              {status === "error" && (
+                <span className="bad">Something went wrong. Please email me directly.</span>
+              )}
             </div>
           </form>
         </motion.div>

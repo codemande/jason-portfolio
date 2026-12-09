@@ -40,7 +40,13 @@ function VideoPlayer({ url, title }) {
           allowFullScreen
         />
       ) : (
-        <button type="button" className="cs-video-btn" onClick={() => setPlaying(true)} aria-label={`Play the ${title}`} data-cursor>
+        <button
+          type="button"
+          className="cs-video-btn"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play the ${title}`}
+          data-cursor
+        >
           <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" />
           <span className="cs-play">
             <Play size={30} fill="currentColor" />
@@ -83,15 +89,23 @@ export default function CaseStudy() {
           <ArrowLeft size={16} /> All projects
         </motion.button>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        >
           <span className="eyebrow">Case study / {p.kind}</span>
-          <h1 className="cs-title">
-            {p.title}
-          </h1>
+          <h1 className="cs-title">{p.title}</h1>
           <p className="cs-tagline">{c.tagline}</p>
 
           <div className="cs-actions">
-            <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+              className="proj-btn proj-btn-main"
+              data-cursor
+            >
               Live site <ArrowUpRight size={17} />
             </a>
             {p.video && (
@@ -110,7 +124,12 @@ export default function CaseStudy() {
           </div>
         </motion.div>
 
-        <motion.dl className="cs-meta glass" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.8 }}>
+        <motion.dl
+          className="cs-meta glass"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.8 }}
+        >
           <div>
             <dt>Role</dt>
             <dd>{c.role}</dd>
@@ -190,7 +209,11 @@ export default function CaseStudy() {
         <Heading eyebrow="Screens" title="A closer look" />
         <div className="cs-gallery">
           {c.gallery.slice(1).map((g) => (
-            <motion.figure key={g.src} {...rise} className={"cs-fig" + (g.portrait ? " is-portrait" : "")}>
+            <motion.figure
+              key={g.src}
+              {...rise}
+              className={"cs-fig" + (g.portrait ? " is-portrait" : "")}
+            >
               <div className="cs-shot">
                 <img src={g.src} alt={g.alt} loading="lazy" />
               </div>
@@ -258,7 +281,12 @@ export default function CaseStudy() {
           <h2 className="cs-h2">Want something like this built?</h2>
           <p>I design and build full-stack products from the database to the interface.</p>
           <div className="cs-actions">
-            <Link to="/" state={{ scrollTo: "contact" }} className="proj-btn proj-btn-main" data-cursor>
+            <Link
+              to="/"
+              state={{ scrollTo: "contact" }}
+              className="proj-btn proj-btn-main"
+              data-cursor
+            >
               Start a conversation <ArrowRight size={17} />
             </Link>
             <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>

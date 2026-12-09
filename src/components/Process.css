@@ -45,12 +45,16 @@
   border-radius: 50%;
   background: var(--bg-2);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 0 0 6px var(--bg), 0 0 30px rgba(0, 229, 255, 0.15);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 0 30px rgba(0, 229, 255, 0.15);
 }
 .step-card {
   flex: 1;
   padding: 26px 30px;
-  transition: transform 0.4s var(--ease), border-color 0.4s;
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s;
 }
 .step-card:hover {
   transform: translateX(8px);

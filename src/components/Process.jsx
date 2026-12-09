@@ -30,7 +30,7 @@ export default function Process() {
           <div className="steps-rail">
             <motion.div className="steps-fill" style={{ scaleY: grow }} />
           </div>
-          {process.map((s, i) => (
+          {process.map((s) => (
             <motion.div
               key={s.n}
               className="step"

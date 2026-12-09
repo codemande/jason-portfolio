@@ -46,8 +46,8 @@ export default function About() {
             Engineering with <span className="grad-text">taste</span>, built for scale.
           </h2>
           <p className="section-lead">
-            I turn ambitious ideas into reliable products. The interface, the API and the database are one system to me,
-            and I design them that way.
+            I turn ambitious ideas into reliable products. The interface, the API and the database
+            are one system to me, and I design them that way.
           </p>
         </motion.div>
 
@@ -67,12 +67,14 @@ export default function About() {
                 <Sparkles size={15} /> Who I am
               </div>
               <p className="bio-big">
-                I am a <b>software engineer</b> who cares as much about how a product feels as how it performs.
+                I am a <b>software engineer</b> who cares as much about how a product feels as how
+                it performs.
               </p>
               <p className="bio-small">
-                I build and ship production web applications across React, Next.js, TypeScript, Node.js and PostgreSQL,
-                from insurance and commerce platforms at Mona Technologies to secure admin portals and recruitment systems for
-                clients and teams around the world. I am strong in authentication, role-based access and API design, and I use AI
+                I build and ship production web applications across React, Next.js, TypeScript,
+                Node.js and PostgreSQL, from insurance and commerce platforms at Mona Technologies
+                to secure admin portals and recruitment systems for clients and teams around the
+                world. I am strong in authentication, role-based access and API design, and I use AI
                 tooling every day to design, review and debug faster.
               </p>
             </div>
@@ -89,7 +91,11 @@ export default function About() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.25 + i * 0.04, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{
+                      delay: 0.25 + i * 0.04,
+                      duration: 0.45,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     whileHover={{ y: -3 }}
                   >
                     {s}

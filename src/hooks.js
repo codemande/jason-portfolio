@@ -4,7 +4,9 @@ import { useInView } from "framer-motion";
 
 export function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -188,6 +190,6 @@ export function useGoSection() {
         navigate("/", { state: { scrollTo: id } });
       }
     },
-    [navigate, pathname]
+    [navigate, pathname],
   );
 }

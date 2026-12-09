@@ -74,8 +74,8 @@ export default function Experience() {
             Trusted with <span className="grad-text">real platforms</span>.
           </h2>
           <p className="section-lead">
-            Professional engineering work and client builds, from insurance and lending products to secure multi-portal
-            hiring systems.
+            Professional engineering work and client builds, from insurance and lending products to
+            secure multi-portal hiring systems.
           </p>
         </motion.div>
 

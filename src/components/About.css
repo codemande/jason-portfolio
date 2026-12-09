@@ -13,7 +13,9 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  transition: transform 0.2s ease-out, border-color 0.4s;
+  transition:
+    transform 0.2s ease-out,
+    border-color 0.4s;
 }
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -29,7 +31,12 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.14), rgba(168, 85, 247, 0.08) 40%, transparent 70%);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 229, 255, 0.14),
+    rgba(168, 85, 247, 0.08) 40%,
+    transparent 70%
+  );
 }
 .tilt:hover .spot {
   opacity: 1;
@@ -108,7 +115,12 @@
   inset: 0;
   background:
     linear-gradient(180deg, transparent 55%, rgba(5, 6, 13, 0.85)),
-    linear-gradient(135deg, rgba(0, 229, 255, 0.18), rgba(168, 85, 247, 0.22) 60%, rgba(242, 193, 78, 0.16));
+    linear-gradient(
+      135deg,
+      rgba(0, 229, 255, 0.18),
+      rgba(168, 85, 247, 0.22) 60%,
+      rgba(242, 193, 78, 0.16)
+    );
   mix-blend-mode: normal;
 }
 .photo-tag {
@@ -142,7 +154,10 @@
   color: var(--text);
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
 }
 .skill:hover {
   border-color: var(--cyan);

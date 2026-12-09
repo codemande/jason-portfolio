@@ -147,7 +147,8 @@ export const projects = [
     demo: "https://eagle-store-bv6e.vercel.app/login?demo=1",
     slug: "eagle-store",
     caseStudy: {
-      tagline: "A complete plant store, from the first search to the delivered order, with the admin tools to run it.",
+      tagline:
+        "A complete plant store, from the first search to the delivered order, with the admin tools to run it.",
       role: "Full-stack developer",
       type: "Portfolio project",
       status: "Live, Stripe in test mode",
@@ -223,18 +224,46 @@ export const projects = [
         },
       ],
       architecture: [
-        { name: "Client", detail: "React 19, Vite 7 and React Router 7, hosted on Vercel. API calls go through a Vercel proxy." },
-        { name: "API", detail: "Node.js and Express 5 on Render, with JWT auth, validation, Helmet and rate limiting." },
-        { name: "Data", detail: "Supabase PostgreSQL for data and Supabase Storage for product images." },
-        { name: "Services", detail: "Stripe Checkout for payments and the Brevo API for transactional email." },
+        {
+          name: "Client",
+          detail:
+            "React 19, Vite 7 and React Router 7, hosted on Vercel. API calls go through a Vercel proxy.",
+        },
+        {
+          name: "API",
+          detail:
+            "Node.js and Express 5 on Render, with JWT auth, validation, Helmet and rate limiting.",
+        },
+        {
+          name: "Data",
+          detail: "Supabase PostgreSQL for data and Supabase Storage for product images.",
+        },
+        {
+          name: "Services",
+          detail: "Stripe Checkout for payments and the Brevo API for transactional email.",
+        },
       ],
       testing: {
         intro:
           "Every push and pull request runs lint, tests and a build in GitHub Actions. The tests need no database, keys or network, because they run the real Express app against an in-memory Supabase mock and a fake Brevo API.",
         layers: [
-          { name: "API", tool: "node:test", covers: "Server-side pricing and stock, order access rules, role checks, reviews, the contact form, the inbox, sign-up and password reset, and the read-only demo admin." },
-          { name: "Components", tool: "Vitest and Testing Library", covers: "Cart behaviour, filters stored in the URL, form validation with accessible errors, toasts and the support chat." },
-          { name: "Browser", tool: "Playwright", covers: "A full run through shop, cart, login, checkout and the support chat." },
+          {
+            name: "API",
+            tool: "node:test",
+            covers:
+              "Server-side pricing and stock, order access rules, role checks, reviews, the contact form, the inbox, sign-up and password reset, and the read-only demo admin.",
+          },
+          {
+            name: "Components",
+            tool: "Vitest and Testing Library",
+            covers:
+              "Cart behaviour, filters stored in the URL, form validation with accessible errors, toasts and the support chat.",
+          },
+          {
+            name: "Browser",
+            tool: "Playwright",
+            covers: "A full run through shop, cart, login, checkout and the support chat.",
+          },
         ],
       },
       limits: [
@@ -243,11 +272,31 @@ export const projects = [
         "Free Supabase projects pause after about a week of inactivity.",
       ],
       gallery: [
-        { src: "/work/eagle-store/home.webp", alt: "Eagle Store home page in light mode", caption: "Home: hero, trust badges and trending products." },
-        { src: "/work/eagle-store/shop.webp", alt: "Eagle Store shop page with filters", caption: "Shop: search, category and price filters, and sorting." },
-        { src: "/work/eagle-store/shop-dark.webp", alt: "Eagle Store shop page in dark mode", caption: "Dark mode follows the device setting." },
-        { src: "/work/eagle-store/product.webp", alt: "Eagle Store product page with reviews", caption: "Product page with stock status, ratings and reviews." },
-        { src: "/work/eagle-store/admin-overview.webp", alt: "Eagle Store admin dashboard overview", caption: "Admin overview: revenue, orders and latest orders." },
+        {
+          src: "/work/eagle-store/home.webp",
+          alt: "Eagle Store home page in light mode",
+          caption: "Home: hero, trust badges and trending products.",
+        },
+        {
+          src: "/work/eagle-store/shop.webp",
+          alt: "Eagle Store shop page with filters",
+          caption: "Shop: search, category and price filters, and sorting.",
+        },
+        {
+          src: "/work/eagle-store/shop-dark.webp",
+          alt: "Eagle Store shop page in dark mode",
+          caption: "Dark mode follows the device setting.",
+        },
+        {
+          src: "/work/eagle-store/product.webp",
+          alt: "Eagle Store product page with reviews",
+          caption: "Product page with stock status, ratings and reviews.",
+        },
+        {
+          src: "/work/eagle-store/admin-overview.webp",
+          alt: "Eagle Store admin dashboard overview",
+          caption: "Admin overview: revenue, orders and latest orders.",
+        },
       ],
     },
     accent: "#00e5ff",
@@ -272,7 +321,8 @@ export const projects = [
     video: "https://youtu.be/S3TgLEi91zk",
     slug: "payrollpro",
     caseStudy: {
-      tagline: "Payroll you can audit: calculated on the server, locked for good, and open to staff through their own portal.",
+      tagline:
+        "Payroll you can audit: calculated on the server, locked for good, and open to staff through their own portal.",
       role: "Full-stack developer",
       type: "Portfolio project",
       status: "Live, with fictional demo data",
@@ -348,18 +398,49 @@ export const projects = [
         },
       ],
       architecture: [
-        { name: "Client", detail: "React 19, Vite 8, React Router 7, TanStack Query, Radix UI, Recharts and jsPDF, hosted on Vercel." },
-        { name: "API", detail: "Express 5 on Render with httpOnly cookie sessions, rate limiting, security headers and OpenAPI docs at /api/docs." },
-        { name: "Data", detail: "Supabase Postgres with Row Level Security on and no policies. The browser never talks to it, only the API does." },
-        { name: "Services", detail: "Brevo for payslip and notification email, and Docker with nginx for a local demo." },
+        {
+          name: "Client",
+          detail:
+            "React 19, Vite 8, React Router 7, TanStack Query, Radix UI, Recharts and jsPDF, hosted on Vercel.",
+        },
+        {
+          name: "API",
+          detail:
+            "Express 5 on Render with httpOnly cookie sessions, rate limiting, security headers and OpenAPI docs at /api/docs.",
+        },
+        {
+          name: "Data",
+          detail:
+            "Supabase Postgres with Row Level Security on and no policies. The browser never talks to it, only the API does.",
+        },
+        {
+          name: "Services",
+          detail:
+            "Brevo for payslip and notification email, and Docker with nginx for a local demo.",
+        },
       ],
       testing: {
         intro:
           "Three layers run without a database, secrets or the internet, and GitHub Actions runs them on every push, along with a Docker smoke test. Counts are from the last run on 9 December 2026.",
         layers: [
-          { name: "Server", tool: "node:test, 683 tests", covers: "Payroll maths and rounding, tax edge cases, every API route, role rules, rate limits, two-factor codes, and a check that the API docs match the real routes." },
-          { name: "Client helpers", tool: "node:test, 124 tests", covers: "Validation, CSV handling, charts, list state, payroll run helpers, sign-in security and page titles." },
-          { name: "Browser", tool: "Playwright, 78 tests", covers: "Real journeys: running and locking payroll, leave, multi-company isolation, HR restrictions, two-factor sign-in, and 17 accessibility checks with axe." },
+          {
+            name: "Server",
+            tool: "node:test, 683 tests",
+            covers:
+              "Payroll maths and rounding, tax edge cases, every API route, role rules, rate limits, two-factor codes, and a check that the API docs match the real routes.",
+          },
+          {
+            name: "Client helpers",
+            tool: "node:test, 124 tests",
+            covers:
+              "Validation, CSV handling, charts, list state, payroll run helpers, sign-in security and page titles.",
+          },
+          {
+            name: "Browser",
+            tool: "Playwright, 78 tests",
+            covers:
+              "Real journeys: running and locking payroll, leave, multi-company isolation, HR restrictions, two-factor sign-in, and 17 accessibility checks with axe.",
+          },
         ],
       },
       limits: [
@@ -369,15 +450,52 @@ export const projects = [
         "Lighthouse scores are local lab measurements, not the live site. Automated tools also cannot replace a manual screen reader test, which has not been done yet.",
       ],
       gallery: [
-        { src: "/work/payrollpro/dashboard.webp", alt: "PayrollPro dashboard", caption: "Dashboard." },
-        { src: "/work/payrollpro/payroll-run-detail.webp", alt: "A locked PayrollPro payroll run", caption: "A locked run with per-employee lines." },
-        { src: "/work/payrollpro/payslip.webp", alt: "Branded PayrollPro payslip", caption: "Branded payslip, generated as a PDF." },
-        { src: "/work/payrollpro/tax-rules.webp", alt: "PayrollPro tax rules with calculator", caption: "Tax rules with a live salary calculator." },
-        { src: "/work/payrollpro/audit-log.webp", alt: "PayrollPro audit log", caption: "Audit log with filters and before and after values." },
-        { src: "/work/payrollpro/companies.webp", alt: "PayrollPro companies and exchange rates", caption: "Companies: switching, exchange rates and an all-companies overview." },
-        { src: "/work/payrollpro/portal.webp", alt: "PayrollPro employee portal", caption: "The employee portal." },
-        { src: "/work/payrollpro/dashboard-dark.webp", alt: "PayrollPro dashboard in dark mode", caption: "Dark mode." },
-        { src: "/work/payrollpro/mobile.webp", alt: "PayrollPro on a phone", caption: "Phone layout: tables become stacked cards.", portrait: true },
+        {
+          src: "/work/payrollpro/dashboard.webp",
+          alt: "PayrollPro dashboard",
+          caption: "Dashboard.",
+        },
+        {
+          src: "/work/payrollpro/payroll-run-detail.webp",
+          alt: "A locked PayrollPro payroll run",
+          caption: "A locked run with per-employee lines.",
+        },
+        {
+          src: "/work/payrollpro/payslip.webp",
+          alt: "Branded PayrollPro payslip",
+          caption: "Branded payslip, generated as a PDF.",
+        },
+        {
+          src: "/work/payrollpro/tax-rules.webp",
+          alt: "PayrollPro tax rules with calculator",
+          caption: "Tax rules with a live salary calculator.",
+        },
+        {
+          src: "/work/payrollpro/audit-log.webp",
+          alt: "PayrollPro audit log",
+          caption: "Audit log with filters and before and after values.",
+        },
+        {
+          src: "/work/payrollpro/companies.webp",
+          alt: "PayrollPro companies and exchange rates",
+          caption: "Companies: switching, exchange rates and an all-companies overview.",
+        },
+        {
+          src: "/work/payrollpro/portal.webp",
+          alt: "PayrollPro employee portal",
+          caption: "The employee portal.",
+        },
+        {
+          src: "/work/payrollpro/dashboard-dark.webp",
+          alt: "PayrollPro dashboard in dark mode",
+          caption: "Dark mode.",
+        },
+        {
+          src: "/work/payrollpro/mobile.webp",
+          alt: "PayrollPro on a phone",
+          caption: "Phone layout: tables become stacked cards.",
+          portrait: true,
+        },
       ],
     },
     accent: "#a855f7",

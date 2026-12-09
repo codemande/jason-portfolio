@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Copy, ExternalLink, FolderGit2, Mail, Moon, Search, Sun, User, Workflow } from "lucide-react";
+import {
+  ArrowRight,
+  Copy,
+  ExternalLink,
+  FolderGit2,
+  Mail,
+  Moon,
+  Search,
+  Sun,
+  User,
+  Workflow,
+} from "lucide-react";
 import { profile, projects, socials } from "../data";
 import { useGoSection } from "../hooks";
 import { useNavigate } from "react-router-dom";
@@ -14,9 +25,9 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
 
   const navigate = useNavigate();
   const goSection = useGoSection();
-  const scrollTo = (id) => () => goSection(id);
 
   const items = useMemo(() => {
+    const scrollTo = (id) => () => goSection(id);
     const base = [
       { group: "Navigate", label: "About", icon: User, run: scrollTo("about") },
       { group: "Navigate", label: "Experience", icon: Workflow, run: scrollTo("experience") },
@@ -45,7 +56,8 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
         label: p.title,
         hint: p.slug ? "Case study" : p.kind,
         icon: ExternalLink,
-        run: () => (p.slug ? navigate(`/work/${p.slug}`) : window.open(p.live, "_blank", "noopener")),
+        run: () =>
+          p.slug ? navigate(`/work/${p.slug}`) : window.open(p.live, "_blank", "noopener"),
       })),
       ...socials
         .filter((s) => s.id !== "mail")
@@ -57,8 +69,10 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
         })),
     ];
     const needle = q.trim().toLowerCase();
-    return needle ? base.filter((i) => `${i.label} ${i.hint || ""} ${i.group}`.toLowerCase().includes(needle)) : base;
-  }, [q, theme, goSection, navigate]);
+    return needle
+      ? base.filter((i) => `${i.label} ${i.hint || ""} ${i.group}`.toLowerCase().includes(needle))
+      : base;
+  }, [q, theme, goSection, navigate, onToggleTheme]);
 
   useEffect(() => {
     if (open) {
@@ -69,6 +83,11 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
   }, [open]);
 
   useEffect(() => setIdx(0), [q]);
+
+  const run = (item) => {
+    item.run();
+    if (!item.keepOpen) onClose();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -89,11 +108,6 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
-
-  const run = (item) => {
-    item.run();
-    if (!item.keepOpen) onClose();
-  };
 
   let lastGroup = "";
 
@@ -157,7 +171,12 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
             </div>
             <AnimatePresence>
               {toast && (
-                <motion.div className="cmd-toast" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+                <motion.div
+                  className="cmd-toast"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                >
                   {toast}
                 </motion.div>
               )}

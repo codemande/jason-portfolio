@@ -1,6 +1,19 @@
 import {
-  SiReact, SiNextdotjs, SiTypescript, SiJavascript, SiNodedotjs, SiExpress,
-  SiPostgresql, SiMongodb, SiDjango, SiPython, SiSass, SiFramer, SiFigma, SiGit, SiAntdesign,
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiNodedotjs,
+  SiExpress,
+  SiPostgresql,
+  SiMongodb,
+  SiDjango,
+  SiPython,
+  SiSass,
+  SiFramer,
+  SiFigma,
+  SiGit,
+  SiAntdesign,
 } from "react-icons/si";
 import "./Marquee.css";
 

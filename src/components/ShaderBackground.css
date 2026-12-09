@@ -18,8 +18,7 @@
   background:
     radial-gradient(60% 50% at 20% 10%, rgba(0, 229, 255, 0.28), transparent 60%),
     radial-gradient(50% 50% at 85% 25%, rgba(168, 85, 247, 0.3), transparent 60%),
-    radial-gradient(60% 60% at 50% 100%, rgba(242, 193, 78, 0.2), transparent 60%),
-    var(--bg);
+    radial-gradient(60% 60% at 50% 100%, rgba(242, 193, 78, 0.2), transparent 60%), var(--bg);
 }
 
 .shader-grid {

@@ -96,7 +96,11 @@ export default function ShaderBackground() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    const gl = canvas.getContext("webgl", {
+      antialias: false,
+      alpha: false,
+      powerPreference: "low-power",
+    });
     if (!gl) {
       canvas.classList.add("shader-fallback");
       return;
@@ -126,7 +130,8 @@ export default function ShaderBackground() {
     const uMouse = gl.getUniformLocation(prog, "uMouse");
     const uScroll = gl.getUniformLocation(prog, "uScroll");
     const uLight = gl.getUniformLocation(prog, "uLight");
-    const targetLight = () => (document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0);
+    const targetLight = () =>
+      document.documentElement.getAttribute("data-theme") === "light" ? 1 : 0;
     let light = targetLight();
 
     // Render at reduced resolution: the effect is soft, so it costs almost nothing.

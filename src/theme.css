@@ -46,12 +46,19 @@ html.theme-anim *::after {
 
 /* Cards and glass */
 [data-theme="light"] .glass {
-  box-shadow: 0 10px 40px rgba(20, 40, 90, 0.07), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  box-shadow:
+    0 10px 40px rgba(20, 40, 90, 0.07),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 [data-theme="light"] .spot {
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(29, 78, 216, 0.1), rgba(184, 128, 26, 0.06) 45%, transparent 72%);
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(29, 78, 216, 0.1),
+    rgba(184, 128, 26, 0.06) 45%,
+    transparent 72%
+  );
 }
 
 /* Background layers */
@@ -64,8 +71,7 @@ html.theme-anim *::after {
   background:
     radial-gradient(60% 50% at 20% 10%, rgba(29, 78, 216, 0.16), transparent 60%),
     radial-gradient(50% 50% at 85% 25%, rgba(11, 143, 181, 0.12), transparent 60%),
-    radial-gradient(60% 60% at 50% 100%, rgba(30, 91, 216, 0.1), transparent 60%),
-    var(--bg);
+    radial-gradient(60% 60% at 50% 100%, rgba(30, 91, 216, 0.1), transparent 60%), var(--bg);
 }
 
 /* Navbar */
@@ -122,7 +128,9 @@ html.theme-anim *::after {
   --lime: #b6ff3b;
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 30px 80px rgba(15, 27, 58, 0.35), 0 0 70px rgba(79, 70, 229, 0.16);
+  box-shadow:
+    0 30px 80px rgba(15, 27, 58, 0.35),
+    0 0 70px rgba(79, 70, 229, 0.16);
 }
 
 /* Marquee */
@@ -192,7 +200,9 @@ html.theme-anim *::after {
 
 /* Process */
 [data-theme="light"] .step-node {
-  box-shadow: 0 0 0 6px var(--bg), 0 6px 20px rgba(29, 78, 216, 0.14);
+  box-shadow:
+    0 0 0 6px var(--bg),
+    0 6px 20px rgba(29, 78, 216, 0.14);
 }
 
 /* Contact */
@@ -237,9 +247,7 @@ html.theme-anim *::after {
 
 /* Preloader */
 [data-theme="light"] .preloader {
-  background:
-    radial-gradient(50% 40% at 50% 40%, rgba(30, 91, 216, 0.1), transparent 70%),
-    #f4f7fc;
+  background: radial-gradient(50% 40% at 50% 40%, rgba(30, 91, 216, 0.1), transparent 70%), #f4f7fc;
 }
 [data-theme="light"] .preloader-logo {
   filter: drop-shadow(0 8px 24px rgba(15, 35, 80, 0.35));
@@ -283,8 +291,12 @@ html.theme-anim *::after {
 [data-theme="light"] .marquee-item:hover {
   box-shadow: 0 16px 36px rgba(20, 40, 90, 0.16);
 }
-[data-theme="light"] .marquee-item[title="JavaScript"] { --brand: #d4b000; }
-[data-theme="light"] .marquee-item[title="React"] { --brand: #1fb6e0; }
+[data-theme="light"] .marquee-item[title="JavaScript"] {
+  --brand: #d4b000;
+}
+[data-theme="light"] .marquee-item[title="React"] {
+  --brand: #1fb6e0;
+}
 
 /* Case study pages in light mode */
 [data-theme="light"] .cs-shot {

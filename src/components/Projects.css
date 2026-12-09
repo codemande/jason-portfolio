@@ -44,7 +44,10 @@
   background: #0b0d1a;
   box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
   transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.2s ease-out, border-color 0.4s, box-shadow 0.4s;
+  transition:
+    transform 0.2s ease-out,
+    border-color 0.4s,
+    box-shadow 0.4s;
   will-change: transform;
 }
 .browser:hover {
@@ -54,7 +57,11 @@
     0 0 60px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 .browser .spot {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
   z-index: 2;
   mix-blend-mode: screen;
 }
@@ -166,7 +173,11 @@
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
-  transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s, color 0.3s;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s;
 }
 .proj-btn:hover {
   transform: translateY(-3px);

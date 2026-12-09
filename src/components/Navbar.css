@@ -47,7 +47,9 @@
   border-radius: 12px;
   background: var(--grad-soft);
   border: 1px solid var(--line-strong);
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  transition:
+    transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
 }
 .nav-logo:hover .nav-logo-mark {
   transform: rotate(-8deg) scale(1.06);
@@ -101,7 +103,9 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
-  transition: color 0.3s, border-color 0.3s;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
 }
 .nav-cmd:hover {
   color: var(--text);
@@ -115,7 +119,10 @@
   border-radius: 999px;
   background: var(--grad);
   background-size: 160% 100%;
-  transition: background-position 0.5s var(--ease), box-shadow 0.4s, transform 0.3s;
+  transition:
+    background-position 0.5s var(--ease),
+    box-shadow 0.4s,
+    transform 0.3s;
 }
 .nav-cta:hover {
   background-position: 100% 0;
@@ -178,7 +185,9 @@
   width: auto;
   object-fit: contain;
   filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.28));
-  transition: transform 0.5s var(--ease), filter 0.5s var(--ease);
+  transition:
+    transform 0.5s var(--ease),
+    filter 0.5s var(--ease);
 }
 .nav-logo:hover .nav-logo-img {
   transform: scale(1.08) rotate(-2deg);

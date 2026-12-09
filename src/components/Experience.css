@@ -6,7 +6,9 @@
 
 .role {
   padding: 30px 34px;
-  transition: border-color 0.4s, transform 0.4s var(--ease);
+  transition:
+    border-color 0.4s,
+    transform 0.4s var(--ease);
 }
 .role:hover {
   border-color: var(--line-strong);
@@ -94,7 +96,9 @@
   padding: 30px;
   overflow: hidden;
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.2s ease-out, border-color 0.4s;
+  transition:
+    transform 0.2s ease-out,
+    border-color 0.4s;
 }
 .client:hover {
   border-color: var(--line-strong);

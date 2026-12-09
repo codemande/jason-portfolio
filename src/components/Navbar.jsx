@@ -31,7 +31,7 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
           if (en.isIntersecting) setActive(en.target.id);
         });
       },
-      { rootMargin: "-45% 0px -50% 0px" }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
     if (pathname !== "/") setActive("");
     ids.forEach((id) => {
@@ -51,7 +51,13 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
   return (
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="nav-inner">
-        <button className="nav-logo" onClick={() => (pathname === "/" ? window.scrollTo({ top: 0, behavior: "smooth" }) : navigate("/"))} aria-label="Back to top">
+        <button
+          className="nav-logo"
+          onClick={() =>
+            pathname === "/" ? window.scrollTo({ top: 0, behavior: "smooth" }) : navigate("/")
+          }
+          aria-label="Back to top"
+        >
           <img className="nav-logo-img" src={profile.logo} alt="" width="52" height="48" />
           <span className="nav-logo-text">{profile.name}</span>
         </button>
@@ -98,7 +104,14 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
                 {l.label}
               </button>
             ))}
-            <button onClick={() => { setOpen(false); onOpenPalette(); }}>Command menu</button>
+            <button
+              onClick={() => {
+                setOpen(false);
+                onOpenPalette();
+              }}
+            >
+              Command menu
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

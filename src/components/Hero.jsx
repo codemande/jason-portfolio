@@ -11,7 +11,12 @@ const container = {
 };
 const rise = {
   hidden: { opacity: 0, y: 36, filter: "blur(8px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
+  },
 };
 
 function MagneticLink({ href, className, children, onClick }) {
@@ -41,7 +46,12 @@ export default function Hero({ ready }) {
   return (
     <section className="hero" id="top">
       <motion.div className="hero-inner container" style={wide ? { y, opacity: fade } : undefined}>
-        <motion.div className="hero-copy" variants={container} initial="hidden" animate={ready ? "show" : "hidden"}>
+        <motion.div
+          className="hero-copy"
+          variants={container}
+          initial="hidden"
+          animate={ready ? "show" : "hidden"}
+        >
           <motion.div variants={rise} className="hero-badge">
             <span className="pulse-dot" />
             Engineer at Mona Technologies. Open to global projects.
@@ -105,29 +115,44 @@ export default function Hero({ ready }) {
             </div>
             <pre className="terminal-code">
               <code>
-                <span className="c-k">const</span> <span className="c-v">engineer</span> <span className="c-p">=</span> {"{"}
-                {"\n"}  <span className="c-f">name</span>: <span className="c-s">"Jason Ugoh"</span>,
-                {"\n"}  <span className="c-f">stack</span>: [<span className="c-s">"React"</span>, <span className="c-s">"Next.js"</span>,
-                {"\n"}           <span className="c-s">"Node"</span>, <span className="c-s">"PostgreSQL"</span>],
-                {"\n"}  <span className="c-f">based</span>: <span className="c-s">"Abuja"</span>,
-                {"\n"}  <span className="c-f">ships</span>: <span className="c-k">true</span>,
-                {"\n"}  <span className="c-f">build</span>() {"{"}
-                {"\n"}    <span className="c-k">return</span> <span className="c-s">"the future"</span>;
-                {"\n"}  {"}"}
-                {"\n"}{"}"};
+                <span className="c-k">const</span> <span className="c-v">engineer</span>{" "}
+                <span className="c-p">=</span> {"{"}
+                {"\n"} <span className="c-f">name</span>: <span className="c-s">"Jason Ugoh"</span>,
+                {"\n"} <span className="c-f">stack</span>: [<span className="c-s">"React"</span>,{" "}
+                <span className="c-s">"Next.js"</span>,{"\n"} <span className="c-s">"Node"</span>,{" "}
+                <span className="c-s">"PostgreSQL"</span>],
+                {"\n"} <span className="c-f">based</span>: <span className="c-s">"Abuja"</span>,
+                {"\n"} <span className="c-f">ships</span>: <span className="c-k">true</span>,{"\n"}{" "}
+                <span className="c-f">build</span>() {"{"}
+                {"\n"} <span className="c-k">return</span> <span className="c-s">"the future"</span>
+                ;{"\n"} {"}"}
+                {"\n"}
+                {"}"};
               </code>
             </pre>
           </div>
 
-          <motion.div className="chip chip-a glass" animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>
+          <motion.div
+            className="chip chip-a glass"
+            animate={{ y: [0, -12, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          >
             <b>React</b>
             <span>Frontend</span>
           </motion.div>
-          <motion.div className="chip chip-b glass" animate={{ y: [0, 12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+          <motion.div
+            className="chip chip-b glass"
+            animate={{ y: [0, 12, 0] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          >
             <b>Node.js</b>
             <span>API layer</span>
           </motion.div>
-          <motion.div className="chip chip-c glass" animate={{ y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
+          <motion.div
+            className="chip chip-c glass"
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          >
             <b>PostgreSQL</b>
             <span>Data</span>
           </motion.div>

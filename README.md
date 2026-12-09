@@ -80,6 +80,10 @@ Vite prints the local address, usually http://localhost:5173.
 | `npm run dev` | Start the development server |
 | `npm run build` | Create the production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
+| `npm run lint` | Check the code with ESLint |
+| `npm run lint:fix` | Fix lint issues that can be fixed automatically |
+| `npm run format` | Format the code with Prettier |
+| `npm run format:check` | Check formatting without changing files (used in CI) |
 
 ## Project structure
 

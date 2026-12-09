@@ -68,7 +68,11 @@
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--surface);
-  transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  transition:
+    transform 0.3s var(--ease),
+    border-color 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
 }
 .contact-social a:hover {
   transform: translateY(-4px);
@@ -98,7 +102,10 @@
   border-radius: 16px;
   outline: none;
   resize: none;
-  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    box-shadow 0.3s;
 }
 .field span {
   position: absolute;
@@ -107,7 +114,10 @@
   font-size: 0.98rem;
   color: var(--dim);
   pointer-events: none;
-  transition: transform 0.3s var(--ease), color 0.3s, font-size 0.3s;
+  transition:
+    transform 0.3s var(--ease),
+    color 0.3s,
+    font-size 0.3s;
   transform-origin: left top;
 }
 .field input:focus,

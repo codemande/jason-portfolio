@@ -10,13 +10,27 @@ function Frame({ p, tilt, children }) {
   const cls = "browser tilt";
   if (p.slug) {
     return (
-      <Link to={`/work/${p.slug}`} className={cls} {...tilt} data-cursor aria-label={`Read the ${p.title} case study`}>
+      <Link
+        to={`/work/${p.slug}`}
+        className={cls}
+        {...tilt}
+        data-cursor
+        aria-label={`Read the ${p.title} case study`}
+      >
         {children}
       </Link>
     );
   }
   return (
-    <a href={p.live} target="_blank" rel="noreferrer" className={cls} {...tilt} data-cursor aria-label={`Open ${p.title}`}>
+    <a
+      href={p.live}
+      target="_blank"
+      rel="noreferrer"
+      className={cls}
+      {...tilt}
+      data-cursor
+      aria-label={`Open ${p.title}`}
+    >
       {children}
     </a>
   );
@@ -79,7 +93,13 @@ function Project({ p, flip }) {
               </a>
             </>
           ) : (
-            <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noreferrer"
+              className="proj-btn proj-btn-main"
+              data-cursor
+            >
               Live site <ArrowUpRight size={17} />
             </a>
           )}
@@ -112,7 +132,8 @@ export default function Projects() {
             Products that are <span className="grad-text">live</span>, not just concepts.
           </h2>
           <p className="section-lead">
-            Every project below is deployed and usable today. Open a live site to try it, or read the case study for how it was built.
+            Every project below is deployed and usable today. Open a live site to try it, or read
+            the case study for how it was built.
           </p>
         </motion.div>
 

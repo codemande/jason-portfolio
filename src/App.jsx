@@ -24,7 +24,10 @@ function ScrollManager() {
   useEffect(() => {
     const id = state && state.scrollTo;
     if (id) {
-      const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 120);
+      const t = setTimeout(
+        () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+        120,
+      );
       return () => clearTimeout(t);
     }
     window.scrollTo(0, 0);
@@ -39,11 +42,15 @@ export default function App() {
 
   // Theme: always follow the device setting. A manual toggle only overrides it for this tab
   // (sessionStorage), so a new visit starts from the device setting again.
-  const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute("data-theme") || "dark",
+  );
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f4f7fc" : "#05060d");
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "light" ? "#f4f7fc" : "#05060d");
   }, [theme]);
 
   useEffect(() => {
@@ -84,7 +91,9 @@ export default function App() {
     setTheme((t) => {
       const next = t === "dark" ? "light" : "dark";
       try {
-        const device = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        const device = window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
         if (next === device) sessionStorage.removeItem("theme");
         else sessionStorage.setItem("theme", next);
       } catch {
@@ -116,7 +125,12 @@ export default function App() {
       <AnimatePresence>{loading && <Preloader key="pre" onDone={done} />}</AnimatePresence>
 
       <Navbar onOpenPalette={() => setPalette(true)} theme={theme} onToggleTheme={toggleTheme} />
-      <CommandPalette open={palette} onClose={() => setPalette(false)} theme={theme} onToggleTheme={toggleTheme} />
+      <CommandPalette
+        open={palette}
+        onClose={() => setPalette(false)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <ScrollManager />
       <Routes>
