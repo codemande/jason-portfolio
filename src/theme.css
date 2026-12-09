@@ -301,3 +301,10 @@ html.theme-anim *::after {
   --acc: color-mix(in srgb, var(--acc-p, #1e5bd8) 58%, #0b1b3a);
   --accent: var(--acc);
 }
+
+[data-theme="light"] .cs-play {
+  color: #fff;
+}
+[data-theme="light"] .cs-video {
+  box-shadow: 0 30px 70px -28px rgba(20, 40, 90, 0.35);
+}

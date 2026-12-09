@@ -258,11 +258,128 @@ export const projects = [
     title: "PayrollPro",
     kind: "Business operations",
     description:
-      "A full-stack payroll management application for handling employees, secure authentication and payroll processing through a clean, modern interface built for people who need accuracy and speed.",
-    tech: ["React", "CSS", "Express", "MongoDB"],
-    image: "/payrollpro.webp",
+      "Small-business payroll built with Nigeria-focused teams in mind: payroll runs that lock, branded PDF payslips, leave and attendance, an employee self-service portal, and several companies, each with its own currency.",
+    highlights: [
+      "Locked payroll runs are permanent snapshots, enforced by database triggers, so past payslips never change.",
+      "Configurable tax rules (flat, banded or per employee) that are not tied to any one country.",
+      "Four roles checked on the server on every request: admin, HR, read-only viewer and the employee portal.",
+      "885 automated tests across the API, helpers and a real browser, with accessibility checks included.",
+    ],
+    tech: ["React", "Express", "Supabase", "Recharts", "jsPDF", "Playwright"],
+    image: "/work/payrollpro/dashboard.webp",
     github: "https://github.com/codemande/Payroll-Pro.git",
     live: "https://payroll-pro-lilac.vercel.app/",
+    video: "https://youtu.be/S3TgLEi91zk",
+    slug: "payrollpro",
+    caseStudy: {
+      tagline: "Payroll you can audit: calculated on the server, locked for good, and open to staff through their own portal.",
+      role: "Full-stack developer",
+      type: "Portfolio project",
+      status: "Live, with fictional demo data",
+      stats: [
+        { value: 885, label: "Automated tests", suffix: "" },
+        { value: 4, label: "Roles: admin, HR, viewer, employee", suffix: "" },
+        { value: 100, label: "Lighthouse accessibility score (local build)", suffix: "" },
+      ],
+      overview: [
+        "PayrollPro takes a small business from a list of employees to locked, branded payslips. Payroll is calculated on the server in whole cents, taxes and deductions follow rules an administrator can edit, and each month can be locked into a permanent record.",
+        "Around that core sit the things a real team needs: leave and attendance, an employee portal, an audit log, several companies with their own currencies, and payslips sent by email.",
+      ],
+      features: [
+        {
+          title: "Payroll",
+          items: [
+            "Salary, income tax, statutory deductions and net pay calculated on the server in whole cents.",
+            "Tax rules as data: flat, progressive bands or each employee's own rate, with an allowance, caps and separate employee and employer shares.",
+            "Monthly runs: draft, recalculate, then lock permanently.",
+            "Branded PDF payslips per employee or in bulk, and CSV exports.",
+          ],
+        },
+        {
+          title: "People, leave and attendance",
+          items: [
+            "Employees with salary history and per-employee deductions, plus import from CSV or Excel with a row-by-row preview.",
+            "Leave types, requests, approvals and yearly balances.",
+            "A daily attendance register. Unpaid leave and unexcused absences reduce pay and appear on the payslip.",
+          ],
+        },
+        {
+          title: "Companies and currencies",
+          items: [
+            "Several companies in one installation, with a switcher and a different role in each.",
+            "Each company has its own currency, with the right number of decimals.",
+            "Exchange rates are saved on every locked run, so a combined report always matches the rates of that month.",
+          ],
+        },
+        {
+          title: "Portal, audit and security",
+          items: [
+            "An employee portal for payslips, leave, attendance and profile.",
+            "An append-only audit log with before and after values.",
+            "Optional two-factor sign-in with an authenticator app, and payslips by email.",
+            "A dashboard with charts, dark mode, and tables that become cards on phones.",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          title: "Money is whole cents",
+          body: "Every amount is an integer and each line is rounded once, so totals always add up. The number of decimals follows the currency: whole yen, two for naira and dollars.",
+        },
+        {
+          title: "Locked means locked",
+          body: "A locked run copies each employee's figures and the tax rules used into plain values with no link back to employees. Database triggers reject any change, so even a bug in the API cannot alter a past payslip.",
+        },
+        {
+          title: "Authorisation lives on the server",
+          body: "The role and the account status are read from the database on every request, never from the token. Deactivating a login or changing a role takes effect immediately, and the last active administrator can never be removed.",
+        },
+        {
+          title: "Companies are isolated in one place",
+          body: "The database client adds the active company to every read, update and delete and refuses to run a company query without one, so a controller cannot forget the filter. Database triggers act as a second line of defence.",
+        },
+        {
+          title: "An audit log that cannot be edited",
+          body: "The server's key has no update or delete privilege on the log, and triggers refuse changes even if a privilege is granted back. Passwords, tokens and hashes are redacted before anything is written.",
+        },
+        {
+          title: "A demo anyone can try safely",
+          body: "The login page has one button for a read-only admin view and one for the employee portal. The server refuses every change, and a Docker demo runs the real API on an in-memory database that resets when stopped.",
+        },
+      ],
+      architecture: [
+        { name: "Client", detail: "React 19, Vite 8, React Router 7, TanStack Query, Radix UI, Recharts and jsPDF, hosted on Vercel." },
+        { name: "API", detail: "Express 5 on Render with httpOnly cookie sessions, rate limiting, security headers and OpenAPI docs at /api/docs." },
+        { name: "Data", detail: "Supabase Postgres with Row Level Security on and no policies. The browser never talks to it, only the API does." },
+        { name: "Services", detail: "Brevo for payslip and notification email, and Docker with nginx for a local demo." },
+      ],
+      testing: {
+        intro:
+          "Three layers run without a database, secrets or the internet, and GitHub Actions runs them on every push, along with a Docker smoke test. Counts are from the last run on 9 December 2026.",
+        layers: [
+          { name: "Server", tool: "node:test, 683 tests", covers: "Payroll maths and rounding, tax edge cases, every API route, role rules, rate limits, two-factor codes, and a check that the API docs match the real routes." },
+          { name: "Client helpers", tool: "node:test, 124 tests", covers: "Validation, CSV handling, charts, list state, payroll run helpers, sign-in security and page titles." },
+          { name: "Browser", tool: "Playwright, 78 tests", covers: "Real journeys: running and locking payroll, leave, multi-company isolation, HR restrictions, two-factor sign-in, and 17 accessibility checks with axe." },
+        ],
+      },
+      limits: [
+        "The API runs on a free Render plan, so the first request after a quiet spell can take up to a minute while it wakes up.",
+        "Tax rules cover common shapes, not everything real tax systems do. The starter examples are simplified and are not tax advice.",
+        "Tax is worked out on the month's pay times the number of pay periods, not on cumulative year-to-date earnings.",
+        "Lighthouse scores are local lab measurements, not the live site. Automated tools also cannot replace a manual screen reader test, which has not been done yet.",
+      ],
+      gallery: [
+        { src: "/work/payrollpro/dashboard.webp", alt: "PayrollPro dashboard", caption: "Dashboard." },
+        { src: "/work/payrollpro/payroll-run-detail.webp", alt: "A locked PayrollPro payroll run", caption: "A locked run with per-employee lines." },
+        { src: "/work/payrollpro/payslip.webp", alt: "Branded PayrollPro payslip", caption: "Branded payslip, generated as a PDF." },
+        { src: "/work/payrollpro/tax-rules.webp", alt: "PayrollPro tax rules with calculator", caption: "Tax rules with a live salary calculator." },
+        { src: "/work/payrollpro/audit-log.webp", alt: "PayrollPro audit log", caption: "Audit log with filters and before and after values." },
+        { src: "/work/payrollpro/companies.webp", alt: "PayrollPro companies and exchange rates", caption: "Companies: switching, exchange rates and an all-companies overview." },
+        { src: "/work/payrollpro/portal.webp", alt: "PayrollPro employee portal", caption: "The employee portal." },
+        { src: "/work/payrollpro/dashboard-dark.webp", alt: "PayrollPro dashboard in dark mode", caption: "Dark mode." },
+        { src: "/work/payrollpro/mobile.webp", alt: "PayrollPro on a phone", caption: "Phone layout: tables become stacked cards.", portrait: true },
+      ],
+    },
     accent: "#a855f7",
   },
   {

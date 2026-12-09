@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Play } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { projects } from "../data";
 import { useCountUp } from "../hooks";
@@ -19,6 +20,33 @@ function Stat({ value, label }) {
     <div className="cs-stat">
       <strong ref={ref}>{n}</strong>
       <span>{label}</span>
+    </div>
+  );
+}
+
+// Click-to-load YouTube player: only the thumbnail loads up front; the player loads when play is pressed.
+function VideoPlayer({ url, title }) {
+  const [playing, setPlaying] = useState(false);
+  const m = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (!m) return null;
+  const id = m[1];
+  return (
+    <div className="cs-video">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+          title={title}
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      ) : (
+        <button type="button" className="cs-video-btn" onClick={() => setPlaying(true)} aria-label={`Play the ${title}`} data-cursor>
+          <img src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`} alt="" loading="lazy" />
+          <span className="cs-play">
+            <Play size={30} fill="currentColor" />
+          </span>
+        </button>
+      )}
     </div>
   );
 }
@@ -66,6 +94,11 @@ export default function CaseStudy() {
             <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn proj-btn-main" data-cursor>
               Live site <ArrowUpRight size={17} />
             </a>
+            {p.video && (
+              <a href="#walkthrough" className="proj-btn" data-cursor>
+                Watch walkthrough
+              </a>
+            )}
             {p.demo && (
               <a href={p.demo} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
                 Admin demo
@@ -125,6 +158,15 @@ export default function CaseStudy() {
         </div>
       </section>
 
+      {p.video && (
+        <section id="walkthrough" className="cs-section container">
+          <Heading eyebrow="Walkthrough" title="See it in action" />
+          <motion.div {...rise}>
+            <VideoPlayer url={p.video} title={`${p.title} walkthrough video`} />
+          </motion.div>
+        </section>
+      )}
+
       <section className="cs-section container">
         <Heading eyebrow="Features" title="What it covers" />
         <div className="cs-features">
@@ -148,7 +190,7 @@ export default function CaseStudy() {
         <Heading eyebrow="Screens" title="A closer look" />
         <div className="cs-gallery">
           {c.gallery.slice(1).map((g) => (
-            <motion.figure key={g.src} {...rise} className="cs-fig">
+            <motion.figure key={g.src} {...rise} className={"cs-fig" + (g.portrait ? " is-portrait" : "")}>
               <div className="cs-shot">
                 <img src={g.src} alt={g.alt} loading="lazy" />
               </div>
