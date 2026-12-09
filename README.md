@@ -8,7 +8,7 @@
 
 React 19 · Vite 7 · React Router 7 · Framer Motion · GLSL (WebGL) · Plain CSS
 
-[Features](#features) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Adding a case study](#adding-a-case-study) · [Deployment](#deployment)
+[Live site](https://jason-portfolio-murex.vercel.app/) · [Features](#features) · [Getting started](#getting-started) · [Project structure](#project-structure) · [Adding a case study](#adding-a-case-study) · [Deployment](#deployment)
 
 </div>
 
@@ -61,8 +61,8 @@ The site is a single-page React app with a home page and a dedicated case study 
 Requires Node.js 18 or later.
 
 ```bash
-git clone https://github.com/codemande/<repository-name>.git
-cd <repository-name>
+git clone https://github.com/codemande/jason-portfolio.git
+cd jason-portfolio
 npm install
 npm run dev
 ```
@@ -147,6 +147,7 @@ The site is a static build and works on any static host. On Vercel or Netlify, u
 Jason Ugoh, Abuja, Nigeria. Open to projects with teams anywhere in the world.
 
 - Email: jasontheugoh@gmail.com
+- Live site: https://jason-portfolio-murex.vercel.app/
 - GitHub: https://github.com/codemande
 - LinkedIn: https://linkedin.com/in/jasontheugoh
 
