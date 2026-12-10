@@ -503,14 +503,181 @@ export const projects = [
   {
     id: 3,
     index: "03",
-    title: "QR Code Generator",
-    kind: "Developer utility",
+    title: "QR Studio",
+    kind: "Web tool",
     description:
-      "A focused tool that turns any link into a QR code with adjustable size, margin and error correction, powered by a lightweight Express service.",
-    tech: ["React", "CSS", "Express"],
-    image: "/project2.webp",
-    github: "https://github.com/codemande/test-qr-generator.git",
+      "Branded QR codes generated entirely in the browser: seven content types, custom styling and a logo, print-ready exports, bulk creation from a CSV and a private scanner. A small Express API is included as an optional full-stack demonstration.",
+    highlights: [
+      "Everything is rendered client-side, so what you type or scan never has to leave the device.",
+      "Seven content types, six module patterns, a center logo, and PNG, SVG and PDF export.",
+      "Bulk mode turns a CSV into a ZIP of up to 200 codes, and the scanner flags risky links.",
+      "A main bundle of about 99 KB gzipped, with the heavy libraries loaded only when needed.",
+    ],
+    tech: ["React", "TypeScript", "Vite", "Express", "Vitest", "GitHub Actions"],
+    image: "/work/qr-studio/create-light.webp",
+    github: "https://github.com/codemande/test-qr-generator",
     live: "https://test-qr-generator.vercel.app/",
+    slug: "qr-studio",
+    caseStudy: {
+      tagline:
+        "Design, export, bulk-create and scan QR codes in the browser, with nothing uploaded and a scanner that never opens a link for you.",
+      role: "Full-stack developer",
+      type: "Portfolio project",
+      status: "Live, free-tier hosting",
+      stats: [
+        { value: 7, label: "Content types", suffix: "" },
+        { value: 200, label: "Codes per bulk ZIP", suffix: "" },
+        { value: 99, label: "KB gzipped main bundle", suffix: "" },
+      ],
+      overview: [
+        "QR Studio lets you choose what a code should do (open a link, join Wi-Fi, save a contact, send an email or SMS, place a call, or show text), style it with your own colors, module shapes and logo, and export a print-ready file.",
+        "Everything you see and download is produced in the browser, so the content of a code never has to leave the device. A private scanner reads codes from the camera or an image, and bulk mode turns a CSV into a ZIP of codes. A small Express API is included as an optional full-stack demonstration.",
+      ],
+      features: [
+        {
+          title: "Create and style",
+          items: [
+            "Seven content types, each with validation and clear error messages: Link, Text, Wi-Fi, Contact (vCard 3.0), Email, SMS and Phone.",
+            "Six module patterns, corner frame and center shapes, color presets or any hex value, and a warning when the scan contrast is too low.",
+            "A center logo, with error correction locked to High while a logo is in use.",
+          ],
+        },
+        {
+          title: "Export and bulk",
+          items: [
+            "PNG and SVG at 512, 1024 or 2048 px, a print-ready PDF (Letter or A4 by locale), copy to clipboard and the native share sheet where supported.",
+            "Bulk from CSV: map the content and file-name columns, preview the first code, and download up to 200 codes as a ZIP with an index.csv manifest.",
+          ],
+        },
+        {
+          title: "Scan safely",
+          items: [
+            "Read codes from the camera or an image, fully in the browser.",
+            "Links are shown in full and never opened automatically. Risky ones (plain http, user@host, punycode) are flagged.",
+            "Any scanned code can be loaded back into the generator.",
+          ],
+        },
+        {
+          title: "Quality of life",
+          items: [
+            "The last 12 designs are kept in localStorage. Logos and Wi-Fi passwords are never stored.",
+            "Light and dark themes that follow the system setting until you choose.",
+            "WCAG 2.2 AA checked with axe-core, full keyboard operation, 44 px touch targets on touch screens, and a still alternative for every animation when reduced motion is on.",
+          ],
+        },
+      ],
+      decisions: [
+        {
+          title: "Everything runs in the browser",
+          body: "Styled codes, PNG, SVG and PDF exports, bulk ZIPs and scans all happen client-side. The preview is instant and nothing you type leaves the page. The only network calls are the optional API button and a background health ping.",
+        },
+        {
+          title: "Load heavy code on demand",
+          body: "The scanner, jsQR (only when native BarcodeDetector cannot read QR codes), jsPDF, JSZip and Papa Parse are separate chunks fetched when first needed, which keeps the main bundle at about 99 KB gzipped.",
+        },
+        {
+          title: "An optional, honest backend",
+          body: "The Express API turns a link into a plain black and white PNG. It exists to demonstrate validation, a JSON error contract, CORS, rate limiting and cold starts. Without the API address the button simply does not appear, and the app works fully.",
+        },
+        {
+          title: "Friendly to free hosting",
+          body: "On load the app pings the health endpoint up to four times with backoff, so a sleeping free-tier server is usually awake before the button is pressed. One consistent loading mark covers every wait, and becomes a still code under reduced motion.",
+        },
+        {
+          title: "Strict, narrow types",
+          body: "Both packages use strict TypeScript with noUncheckedIndexedAccess and no any. QR payloads are a discriminated union, stored history has a versioned schema validated field by field, and API errors carry a kind and a visitor-friendly message.",
+        },
+        {
+          title: "Safe by default",
+          body: "The CORS allowlist is anchored at both ends, so look-alike origins are refused. Bodies are capped at 10 KB, URLs are validated, and per-IP rate limits return a Retry-After header the app turns into a readable message.",
+        },
+      ],
+      architecture: [
+        {
+          name: "Frontend",
+          detail:
+            "React 19, TypeScript and Vite on Vercel, with qr-code-styling for rendering and jsPDF, JSZip, Papa Parse and jsQR loaded on demand.",
+        },
+        {
+          name: "Backend",
+          detail:
+            "Node.js and Express in TypeScript on Render, with express-rate-limit and qr-image. It needs no API keys, database or credentials.",
+        },
+        {
+          name: "Pure logic",
+          detail:
+            "Payloads, bulk handling, history, scan parsing, exporters and the API client live in small modules under src/lib that are unit tested.",
+        },
+        {
+          name: "Storage",
+          detail:
+            "Recent designs stay in the visitor's localStorage. There is no database and no account.",
+        },
+      ],
+      testing: {
+        intro:
+          "Both packages are covered by tests and by a GitHub Actions workflow that runs npm ci, type check, lint, tests and build on every push and pull request.",
+        layers: [
+          {
+            name: "Frontend",
+            tool: "Vitest",
+            covers:
+              "Payload encoding per content type, CSV parsing and bulk limits, history storage and redaction, scan parsing and risk flags, exporters, API error messages and warm-up backoff.",
+          },
+          {
+            name: "Backend",
+            tool: "Vitest and Supertest",
+            covers:
+              "The real Express app driven in memory: every validation rule, the JSON error contract, the CORS allowlist, rate limits with their 429 bodies and headers, and per-IP limiting behind a trusted proxy.",
+          },
+          {
+            name: "Accessibility and performance",
+            tool: "axe-core, Playwright and Lighthouse",
+            covers: "Phone, tablet and desktop layouts in light and dark, across every view.",
+          },
+        ],
+      },
+      limits: [
+        "The backend runs on a free Render plan, so the first request after a quiet spell can take up to a minute. The app works fully without it.",
+        "Rate limits are kept in memory and reset when the instance restarts. A shared store such as Redis would be the next step for several instances.",
+        "The API only produces a plain black and white PNG. All the styled output comes from the browser.",
+        "Automated accessibility checks cannot replace testing with real assistive technology.",
+      ],
+      gallery: [
+        {
+          src: "/work/qr-studio/create-light.webp",
+          alt: "QR Studio create view in light mode",
+          caption: "Create: content type, styling and a live preview.",
+        },
+        {
+          src: "/work/qr-studio/create-dark.webp",
+          alt: "QR Studio create view in dark mode",
+          caption: "Dark mode, following the system setting.",
+        },
+        {
+          src: "/work/qr-studio/bulk.webp",
+          alt: "QR Studio bulk mode with pasted CSV rows and column mapping",
+          caption: "Bulk from CSV: map the columns and preview before downloading a ZIP.",
+        },
+        {
+          src: "/work/qr-studio/scan-dark.webp",
+          alt: "QR Studio scan view in dark mode",
+          caption: "Scan: camera or image, read entirely in the browser.",
+        },
+        {
+          src: "/work/qr-studio/loader-light.webp",
+          alt: "QR Studio loading mark while the server wakes up, light theme",
+          caption: "The loading mark while the free-tier server wakes up.",
+          portrait: true,
+        },
+        {
+          src: "/work/qr-studio/mobile.webp",
+          alt: "QR Studio on a phone",
+          caption: "Phone layout.",
+          portrait: true,
+        },
+      ],
+    },
     accent: "#f2c14e",
   },
   {
