@@ -681,19 +681,6 @@ export const projects = [
     },
     accent: "#f2c14e",
   },
-  {
-    id: 4,
-    index: "04",
-    title: "Portfolio",
-    kind: "Personal brand",
-    description:
-      "A personal portfolio built to showcase design and development work with smooth animation and a responsive layout. This new edition pushes motion, WebGL and interaction much further.",
-    tech: ["React", "CSS", "Framer Motion", "WebGL"],
-    image: "/projectprofile.webp",
-    github: "https://github.com/codemande/my-portfolio.git",
-    live: "https://my-portfolio-six-phi-22.vercel.app/",
-    accent: "#b6ff3b",
-  },
 ];
 
 export const process = [
