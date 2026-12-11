@@ -517,6 +517,7 @@ export const projects = [
     image: "/work/qr-studio/create-light.webp",
     github: "https://github.com/codemande/test-qr-generator",
     live: "https://test-qr-generator.vercel.app/",
+    video: "https://youtu.be/qychZBPx8pI",
     slug: "qr-studio",
     caseStudy: {
       tagline:
