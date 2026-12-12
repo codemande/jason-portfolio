@@ -62,7 +62,7 @@ function VideoPlayer({ url, title }) {
   );
 }
 
-function LiveEmbed({ url, title }) {
+function LiveEmbed({ url, title, note }) {
   const [on, setOn] = useState(false);
   return (
     <>
@@ -92,6 +92,7 @@ function LiveEmbed({ url, title }) {
           </button>
         )}
       </div>
+      {note && <p className="cs-embed-note">{note}</p>}
       <p className="cs-embed-note">
         Not loading, or too small?{" "}
         <a href={url} target="_blank" rel="noreferrer">
@@ -259,7 +260,7 @@ export default function CaseStudy() {
           <Heading eyebrow="Try it" title={c.embed.title} />
           {c.embed.lead && <p className="cs-embed-lead">{c.embed.lead}</p>}
           <motion.div {...rise}>
-            <LiveEmbed url={c.embed.url} title={`${p.title} live app`} />
+            <LiveEmbed url={c.embed.url} title={`${p.title} live app`} note={c.embed.note} />
           </motion.div>
         </section>
       )}

@@ -696,6 +696,7 @@ export const projects = [
         url: "https://test-qr-generator.vercel.app/",
         title: "Use the real app",
         lead: "This is the deployed app, running here in your browser. Create a code, style it and download it.",
+        note: "The API behind the optional features runs on free hosting, so the first request after a quiet period can take a while to wake up. If something seems stuck, give it a moment and try again.",
       },
       tagline:
         "Design, export, bulk-create and scan QR codes in the browser, with nothing uploaded and a scanner that never opens a link for you.",
