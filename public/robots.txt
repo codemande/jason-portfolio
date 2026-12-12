@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jason-portfolio-murex.vercel.app/sitemap.xml
