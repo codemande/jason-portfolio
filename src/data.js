@@ -692,6 +692,11 @@ export const projects = [
     video: "https://youtu.be/qychZBPx8pI",
     slug: "qr-studio",
     caseStudy: {
+      embed: {
+        url: "https://test-qr-generator.vercel.app/",
+        title: "Use the real app",
+        lead: "This is the deployed app, running here in your browser. Create a code, style it and download it.",
+      },
       tagline:
         "Design, export, bulk-create and scan QR codes in the browser, with nothing uploaded and a scanner that never opens a link for you.",
       role: "Full-stack developer",

@@ -62,6 +62,46 @@ function VideoPlayer({ url, title }) {
   );
 }
 
+function LiveEmbed({ url, title }) {
+  const [on, setOn] = useState(false);
+  return (
+    <>
+      <div className="cs-embed">
+        <div className="browser-bar">
+          <i />
+          <i />
+          <i />
+          <span>{url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+        </div>
+        {on ? (
+          <iframe
+            src={url}
+            title={title}
+            loading="lazy"
+            allow="camera; clipboard-write; clipboard-read; fullscreen"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups"
+            referrerPolicy="no-referrer"
+          />
+        ) : (
+          <button type="button" className="cs-embed-btn" onClick={() => setOn(true)} data-cursor>
+            <span className="cs-play">
+              <Play size={30} fill="currentColor" />
+            </span>
+            <strong>Load the live app</strong>
+            <small>The app runs inside your browser.</small>
+          </button>
+        )}
+      </div>
+      <p className="cs-embed-note">
+        Not loading, or too small?{" "}
+        <a href={url} target="_blank" rel="noreferrer">
+          Open it in a new tab <ArrowUpRight size={14} />
+        </a>
+      </p>
+    </>
+  );
+}
+
 function Heading({ eyebrow, title }) {
   return (
     <motion.div {...rise} className="cs-head">
@@ -113,6 +153,11 @@ export default function CaseStudy() {
                 data-cursor
               >
                 Live site <ArrowUpRight size={17} />
+              </a>
+            )}
+            {c.embed && (
+              <a href="#try" className="proj-btn proj-btn-main" data-cursor>
+                Try it here
               </a>
             )}
             {p.video && (
@@ -205,6 +250,16 @@ export default function CaseStudy() {
           <Heading eyebrow="Walkthrough" title="See it in action" />
           <motion.div {...rise}>
             <VideoPlayer url={p.video} title={`${p.title} walkthrough video`} />
+          </motion.div>
+        </section>
+      )}
+
+      {c.embed && (
+        <section id="try" className="cs-section container">
+          <Heading eyebrow="Try it" title={c.embed.title} />
+          {c.embed.lead && <p className="cs-embed-lead">{c.embed.lead}</p>}
+          <motion.div {...rise}>
+            <LiveEmbed url={c.embed.url} title={`${p.title} live app`} />
           </motion.div>
         </section>
       )}
