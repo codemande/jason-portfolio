@@ -5,15 +5,10 @@ export const profile = {
   handle: "JasontheUgoh",
   initials: "JU",
   email: "jasontheugoh@gmail.com",
-  location: "Abuja, Nigeria",
-  roles: [
-    "Software Engineer",
-    "Full-Stack Web Developer",
-    "React and Next.js Specialist",
-    "API and Database Architect",
-  ],
+  location: "Remote, worldwide",
+  roles: ["Software Engineer", "Full-Stack Developer", "Front-End Engineer", "Back-End Engineer"],
   subhead:
-    "Software engineer building production-grade web platforms with React, Next.js, Node.js and PostgreSQL. Secure by design, fast by default, shipped for real users and ready to work with teams anywhere in the world.",
+    "Software engineer who builds web products from interface to database and has shipped them to real users. Secure by design, tested, and ready to join a team or take on a project anywhere in the world.",
   photo: "/profile.webp",
   resume: "/Jason_Ugoh_Resume.pdf",
   resumeName: "Jason_Ugoh_Resume.pdf",
@@ -54,10 +49,9 @@ export const skills = [
   "Role-based access",
   "Framer Motion",
   "Ant Design and Tailwind",
-  "Figma",
-  "Django",
-  "AI-assisted development",
+  "Automated testing",
   "Git and GitHub",
+  "Figma",
 ];
 
 export const marquee = [
@@ -70,9 +64,8 @@ export const marquee = [
   "MongoDB",
   "Framer Motion",
   "REST APIs",
-  "Figma",
-  "Django",
   "Git",
+  "Figma",
 ];
 
 export const experience = [
@@ -99,7 +92,7 @@ export const experience = [
   {
     period: "01/2024 to Present",
     role: "Freelance Full-Stack Developer",
-    org: "Self-employed, Abuja",
+    org: "Self-employed",
     points: [
       "Independent web development for clients and teams anywhere in the world, delivered remotely.",
       "End to end delivery: interface, API, database and cloud deployment.",

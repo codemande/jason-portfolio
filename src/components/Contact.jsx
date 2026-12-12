@@ -67,7 +67,7 @@ export default function Contact() {
               </li>
               <li>
                 <MapPin size={18} />
-                <span>{profile.location}. Working with teams worldwide</span>
+                <span>Remote. Working with teams worldwide</span>
               </li>
             </ul>
 

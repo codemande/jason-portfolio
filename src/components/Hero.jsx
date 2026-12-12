@@ -52,11 +52,6 @@ export default function Hero({ ready }) {
           initial="hidden"
           animate={ready ? "show" : "hidden"}
         >
-          <motion.div variants={rise} className="hero-badge">
-            <span className="pulse-dot" />
-            Engineer at Mona Technologies. Open to global projects.
-          </motion.div>
-
           <motion.h1 variants={rise} className="hero-name" aria-label={profile.name}>
             <span className="hero-name-line">{first}</span>
             <span className="hero-name-line grad-text">{last}</span>
@@ -129,8 +124,8 @@ export default function Hero({ ready }) {
                 {"\n"} <span className="c-f">stack</span>: [<span className="c-s">"React"</span>,{" "}
                 <span className="c-s">"Next.js"</span>,{"\n"} <span className="c-s">"Node"</span>,{" "}
                 <span className="c-s">"PostgreSQL"</span>],
-                {"\n"} <span className="c-f">based</span>: <span className="c-s">"Abuja"</span>,
-                {"\n"} <span className="c-f">ships</span>: <span className="c-k">true</span>,{"\n"}{" "}
+                {"\n"} <span className="c-f">remote</span>: <span className="c-k">true</span>,{"\n"}{" "}
+                <span className="c-f">ships</span>: <span className="c-k">true</span>,{"\n"}{" "}
                 <span className="c-f">build</span>() {"{"}
                 {"\n"} <span className="c-k">return</span> <span className="c-s">"the future"</span>
                 ;{"\n"} {"}"}
