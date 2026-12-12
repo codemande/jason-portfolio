@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   Copy,
   Download,
   ExternalLink,
@@ -34,6 +35,7 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
       { group: "Navigate", label: "Experience", icon: Workflow, run: scrollTo("experience") },
       { group: "Navigate", label: "Selected work", icon: FolderGit2, run: scrollTo("projects") },
       { group: "Navigate", label: "How I work", icon: Workflow, run: scrollTo("process") },
+      { group: "Navigate", label: "Writing", icon: BookOpen, run: scrollTo("writing") },
       { group: "Navigate", label: "Contact", icon: Mail, run: scrollTo("contact") },
       {
         group: "Actions",

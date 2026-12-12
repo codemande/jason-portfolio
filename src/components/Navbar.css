@@ -139,7 +139,7 @@
   display: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav-links,
   .nav-cmd {
     display: none;
@@ -200,7 +200,7 @@
   height: 40px;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav,
   .nav-scrolled {
     padding: 10px 0;
@@ -211,5 +211,22 @@
   }
   .nav-cta {
     padding: 10px 18px;
+  }
+}
+
+/* Keep the bar on one line between tablet and wide desktop. */
+.nav-logo span,
+.nav-cta,
+.nav-cmd {
+  white-space: nowrap;
+}
+@media (max-width: 1240px) {
+  .nav-cmd:not(.nav-cv) {
+    display: none;
+  }
+}
+@media (max-width: 1080px) {
+  .nav-cv span {
+    display: none;
   }
 }

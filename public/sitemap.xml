@@ -5,4 +5,7 @@
   <url><loc>https://jason-portfolio-murex.vercel.app/work/eagle-store</loc><priority>0.8</priority></url>
   <url><loc>https://jason-portfolio-murex.vercel.app/work/payrollpro</loc><priority>0.8</priority></url>
   <url><loc>https://jason-portfolio-murex.vercel.app/work/qr-studio</loc><priority>0.8</priority></url>
+  <url><loc>https://jason-portfolio-murex.vercel.app/writing/theme-follows-the-system</loc><priority>0.7</priority></url>
+  <url><loc>https://jason-portfolio-murex.vercel.app/writing/two-tabs-one-refresh-token</loc><priority>0.7</priority></url>
+  <url><loc>https://jason-portfolio-murex.vercel.app/writing/retry-is-not-resubmission</loc><priority>0.7</priority></url>
 </urlset>

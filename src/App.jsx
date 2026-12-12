@@ -17,6 +17,8 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CaseStudy from "./components/CaseStudy";
 import NotFound from "./components/NotFound";
+import Post from "./components/Post";
+import Writing from "./components/Writing";
 import "./theme.css";
 
 // Scroll to the top on every page change, or to a requested home section.
@@ -145,11 +147,13 @@ export default function App() {
               <Experience />
               <Projects />
               <Process />
+              <Writing />
               <Contact />
             </main>
           }
         />
         <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="/writing/:slug" element={<Post />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
