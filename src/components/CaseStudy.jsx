@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Play } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { projects } from "../data";
 import { useCountUp } from "../hooks";
+import NotFound from "./NotFound";
 import PlatformDiagram from "./PlatformDiagram";
 import "./CaseStudy.css";
 
@@ -75,7 +76,7 @@ export default function CaseStudy() {
   const navigate = useNavigate();
   const list = projects.filter((p) => p.slug);
   const idx = list.findIndex((p) => p.slug === slug);
-  if (idx === -1) return <Navigate to="/" replace />;
+  if (idx === -1) return <NotFound />;
   const p = list[idx];
   const c = p.caseStudy;
   const next = list.length > 1 ? list[(idx + 1) % list.length] : null;

@@ -1,0 +1,51 @@
+.nf {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  padding-top: 150px;
+  padding-bottom: 90px;
+}
+.nf-code {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 22vw, 14rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.nf-title {
+  margin: 18px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+.nf-text {
+  margin: 0 0 30px;
+  max-width: 520px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.nf-list {
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.nf-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.nf-list a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}

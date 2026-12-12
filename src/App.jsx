@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import ShaderBackground from "./components/ShaderBackground";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
@@ -16,6 +16,7 @@ import Process from "./components/Process";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CaseStudy from "./components/CaseStudy";
+import NotFound from "./components/NotFound";
 import "./theme.css";
 
 // Scroll to the top on every page change, or to a requested home section.
@@ -149,7 +150,7 @@ export default function App() {
           }
         />
         <Route path="/work/:slug" element={<CaseStudy />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </>
