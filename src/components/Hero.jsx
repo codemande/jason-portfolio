@@ -124,8 +124,8 @@ export default function Hero({ ready }) {
                 {"\n"} <span className="c-f">stack</span>: [<span className="c-s">"React"</span>,{" "}
                 <span className="c-s">"Next.js"</span>,{"\n"} <span className="c-s">"Node"</span>,{" "}
                 <span className="c-s">"PostgreSQL"</span>],
-                {"\n"} <span className="c-f">remote</span>: <span className="c-k">true</span>,{"\n"}{" "}
-                <span className="c-f">ships</span>: <span className="c-k">true</span>,{"\n"}{" "}
+                {"\n"} <span className="c-f">open</span>: <span className="c-s">"full-time"</span>,
+                {"\n"} <span className="c-f">ships</span>: <span className="c-k">true</span>,{"\n"}{" "}
                 <span className="c-f">build</span>() {"{"}
                 {"\n"} <span className="c-k">return</span> <span className="c-s">"the future"</span>
                 ;{"\n"} {"}"}

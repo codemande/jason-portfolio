@@ -152,7 +152,7 @@ The site is a static build and works on any static host. On Vercel or Netlify, u
 
 ## Contact
 
-Jason Ugoh. Open to projects with teams anywhere in the world.
+Jason Ugoh. Open to full-time roles and freelance projects.
 
 - Email: jasontheugoh@gmail.com
 - Live site: https://jason-portfolio-murex.vercel.app/

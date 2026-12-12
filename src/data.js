@@ -5,10 +5,9 @@ export const profile = {
   handle: "JasontheUgoh",
   initials: "JU",
   email: "jasontheugoh@gmail.com",
-  location: "Remote, worldwide",
   roles: ["Software Engineer", "Full-Stack Developer", "Front-End Engineer", "Back-End Engineer"],
   subhead:
-    "Software engineer who builds web products from interface to database and has shipped them to real users. Secure by design, tested, and ready to join a team or take on a project anywhere in the world.",
+    "Software engineer who builds web products from interface to database and has shipped them to real users. Secure by design, tested, and ready to join a team.",
   photo: "/profile.webp",
   resume: "/Jason_Ugoh_Resume.pdf",
   resumeName: "Jason_Ugoh_Resume.pdf",
@@ -94,7 +93,7 @@ export const experience = [
     role: "Freelance Full-Stack Developer",
     org: "Self-employed",
     points: [
-      "Independent web development for clients and teams anywhere in the world, delivered remotely.",
+      "Independent web development for clients, from the first conversation to a live product.",
       "End to end delivery: interface, API, database and cloud deployment.",
     ],
   },

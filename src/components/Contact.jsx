@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "emailjs-com";
-import { FileDown, Mail, MapPin, Send } from "lucide-react";
+import { Briefcase, FileDown, Mail, Send } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { FiLinkedin } from "react-icons/fi";
 import { profile, socials } from "../data";
@@ -66,8 +66,8 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <MapPin size={18} />
-                <span>Remote. Working with teams worldwide</span>
+                <Briefcase size={18} />
+                <span>Open to full-time roles and freelance projects</span>
               </li>
             </ul>
 

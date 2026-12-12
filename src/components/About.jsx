@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, Sparkles } from "lucide-react";
+import { Briefcase, Sparkles } from "lucide-react";
 import { profile, skills, stats } from "../data";
 import { useCountUp, useTilt } from "../hooks";
 import "./About.css";
@@ -56,7 +56,7 @@ export default function About() {
             <div className="photo-frame">
               <img src={profile.photo} alt="Portrait of Jason Ugoh" loading="lazy" />
               <div className="photo-tag">
-                <MapPin size={14} /> {profile.location}
+                <Briefcase size={14} /> Open to full-time roles
               </div>
             </div>
           </TiltCard>
