@@ -82,7 +82,7 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
           </button>
           <a className="nav-cmd nav-cv" href={profile.resume} download={profile.resumeName}>
             <FileDown size={14} />
-            <span>CV</span>
+            <span>Resume</span>
           </a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button className="nav-cta" onClick={() => go("contact")}>
@@ -117,7 +117,7 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
               Command menu
             </button>
             <a href={profile.resume} download={profile.resumeName} onClick={() => setOpen(false)}>
-              Download CV
+              Download resume
             </a>
           </motion.div>
         )}

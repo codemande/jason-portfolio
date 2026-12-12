@@ -43,7 +43,7 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
       },
       {
         group: "Actions",
-        label: "Download CV",
+        label: "Download resume",
         icon: Download,
         run: () => {
           const a = document.createElement("a");

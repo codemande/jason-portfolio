@@ -12,6 +12,8 @@ export const profile = {
   resume: "/Jason_Ugoh_Resume.pdf",
   resumeName: "Jason_Ugoh_Resume.pdf",
   logo: "/logo.webp",
+  // Shown in the hero badge.
+  availability: "Available for work",
 };
 
 export const socials = [

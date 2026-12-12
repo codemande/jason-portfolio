@@ -52,6 +52,11 @@ export default function Hero({ ready }) {
           initial="hidden"
           animate={ready ? "show" : "hidden"}
         >
+          <motion.div variants={rise} className="hero-badge">
+            <span className="pulse-dot" />
+            {profile.availability}
+          </motion.div>
+
           <motion.h1 variants={rise} className="hero-name" aria-label={profile.name}>
             <span className="hero-name-line">{first}</span>
             <span className="hero-name-line grad-text">{last}</span>
@@ -94,7 +99,7 @@ export default function Hero({ ready }) {
               className="btn btn-ghost"
               data-cursor
             >
-              <Download size={17} /> Download CV
+              <Download size={17} /> Resume
             </a>
           </motion.div>
         </motion.div>

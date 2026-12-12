@@ -62,7 +62,7 @@ export default function Contact() {
               <li>
                 <FileDown size={18} />
                 <a href={profile.resume} download={profile.resumeName}>
-                  Download my CV (PDF)
+                  Download my resume (PDF)
                 </a>
               </li>
               <li>

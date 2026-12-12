@@ -14,7 +14,7 @@ export default function Footer() {
         </p>
         <nav className="footer-links" aria-label="Social links">
           <a href={profile.resume} download={profile.resumeName}>
-            CV
+            Resume
           </a>
           {socials.map((s) => (
             <a key={s.id} href={s.url} target="_blank" rel="noreferrer">
