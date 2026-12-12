@@ -235,3 +235,21 @@ body::-webkit-scrollbar {
   height: 0;
   display: none;
 }
+
+/* Lite mode: drop the costly effects on weak devices. */
+.perf-lite .glass,
+.perf-lite .nav-scrolled,
+.perf-lite .nav-links,
+.perf-lite .cmd-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.perf-lite .noise {
+  display: none;
+}
+.perf-lite .nav-scrolled {
+  background: var(--bg);
+}
+.perf-lite .nav-links {
+  background: var(--bg);
+}

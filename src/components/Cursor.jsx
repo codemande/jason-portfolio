@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { isLite } from "../perf";
 import "./Cursor.css";
 
 // Custom cursor: precise dot plus a trailing ring that grows over interactive elements.
@@ -9,8 +10,12 @@ export default function Cursor() {
 
   useEffect(() => {
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!fine) return;
+    if (!fine || isLite()) return;
     setEnabled(true);
+    // On a struggling device, fall back to the normal system cursor.
+    const off = () => setEnabled(false);
+    window.addEventListener("perf-lite", off);
+    return () => window.removeEventListener("perf-lite", off);
   }, []);
 
   useEffect(() => {

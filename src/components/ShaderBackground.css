@@ -31,3 +31,20 @@
   mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
 }
+
+/* Lite mode: static gradient instead of the animated shader. */
+.shader-wrap.is-static {
+  background:
+    radial-gradient(60% 50% at 20% 10%, rgba(0, 229, 255, 0.26), transparent 60%),
+    radial-gradient(50% 50% at 85% 25%, rgba(168, 85, 247, 0.28), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, rgba(242, 193, 78, 0.18), transparent 60%), var(--bg);
+}
+.shader-wrap.is-static .shader-canvas {
+  display: none;
+}
+[data-theme="light"] .shader-wrap.is-static {
+  background:
+    radial-gradient(60% 50% at 20% 10%, rgba(92, 158, 255, 0.28), transparent 60%),
+    radial-gradient(50% 50% at 85% 25%, rgba(155, 140, 255, 0.24), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, rgba(255, 214, 140, 0.22), transparent 60%), var(--bg);
+}

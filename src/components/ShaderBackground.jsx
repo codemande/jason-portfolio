@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { enterLite, startsLite, startsReduced } from "../perf";
 import "./ShaderBackground.css";
 
 // GLSL aurora: domain-warped fractal noise, tinted cyan / violet / magenta,
@@ -93,9 +94,17 @@ function compile(gl, type, src) {
 
 export default function ShaderBackground() {
   const canvasRef = useRef(null);
+  const wrapRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const wrap = wrapRef.current;
+    // Weak devices and data-saver mode get the static gradient from the start.
+    if (startsLite()) {
+      wrap.classList.add("is-static");
+      enterLite();
+      return;
+    }
     const gl = canvas.getContext("webgl", {
       antialias: false,
       alpha: false,
@@ -135,7 +144,7 @@ export default function ShaderBackground() {
     let light = targetLight();
 
     // Render at reduced resolution: the effect is soft, so it costs almost nothing.
-    const SCALE = 0.5;
+    let SCALE = startsReduced() ? 0.35 : 0.5;
     let lastW = 0;
     let lastH = 0;
     const resize = () => {
@@ -167,7 +176,48 @@ export default function ShaderBackground() {
     let visible = true;
     const t0 = performance.now();
 
+    // Frame-rate watchdog. If the median frame takes longer than about 30 ms (under 33 fps),
+    // render at a smaller size first, and if that is still too slow, stop and use the gradient.
+    let prev = 0;
+    let samples = [];
+    let warm = 0;
+    let level = 0;
+    const settle = () => {
+      samples = [];
+      warm = 0;
+      prev = 0;
+    };
+    const giveUp = () => {
+      cancelAnimationFrame(raf);
+      visible = false;
+      canvas.style.display = "none";
+      wrap.classList.add("is-static");
+      enterLite();
+    };
+    const watch = (now) => {
+      if (prev) {
+        if (warm < 15) warm++;
+        else samples.push(now - prev);
+      }
+      prev = now;
+      if (samples.length < 50 || reduced) return;
+      const sorted = [...samples].sort((a, b) => a - b);
+      const median = sorted[sorted.length >> 1];
+      settle();
+      if (median <= 30) return;
+      if (level === 0 && SCALE > 0.3) {
+        level = 1;
+        SCALE = 0.3;
+        lastW = 0;
+        resize();
+      } else {
+        giveUp();
+      }
+    };
+
     const draw = (now) => {
+      watch(now);
+      if (!visible) return;
       mouse.x += (mouse.tx - mouse.x) * 0.05;
       mouse.y += (mouse.ty - mouse.y) * 0.05;
       gl.uniform1f(uTime, (now - t0) / 1000 + 20);
@@ -189,7 +239,9 @@ export default function ShaderBackground() {
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const onVis = () => {
+      if (wrap.classList.contains("is-static")) return;
       visible = !document.hidden;
+      settle();
       if (visible && !reduced) raf = requestAnimationFrame(draw);
     };
     document.addEventListener("visibilitychange", onVis);
@@ -204,7 +256,7 @@ export default function ShaderBackground() {
   }, []);
 
   return (
-    <div className="shader-wrap" aria-hidden="true">
+    <div className="shader-wrap" ref={wrapRef} aria-hidden="true">
       <canvas ref={canvasRef} className="shader-canvas" />
       <div className="shader-grid" />
     </div>
