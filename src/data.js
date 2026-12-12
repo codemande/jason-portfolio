@@ -857,22 +857,26 @@ export const projects = [
 export const process = [
   {
     n: "01",
-    title: "Discover",
-    text: "I start with the business goal, the users and the constraints, so every technical decision serves a real outcome.",
+    title: "Plan the failure cases first",
+    text: "Delivery between two organisations will fail sometimes. On the recruitment platform, an approval and its outgoing message are saved together, failed deliveries retry with growing waits, and anything that gives up shows on an operations screen.",
+    proof: "recruitment-platform",
   },
   {
     n: "02",
-    title: "Design",
-    text: "Clear architecture and interface systems. Components, data models and flows are planned before a line ships.",
+    title: "Make races fail loudly",
+    text: "Several people work one queue and an approval is final. Stale updates are refused with a clear conflict, and an approval is blocked if the applicant's content changed after it was reviewed.",
+    proof: "recruitment-platform",
   },
   {
     n: "03",
-    title: "Build",
-    text: "Clean, tested, production-minded code across the frontend, API and database, with performance treated as a feature.",
+    title: "Test the risky parts",
+    text: "PayrollPro has 885 automated tests across the API, helpers and a real browser, with accessibility checks included. The recruitment APIs have more than 1,100 test cases between them. Each case study also lists what the tests do not cover.",
+    proof: "payrollpro",
   },
   {
     n: "04",
-    title: "Ship and Scale",
-    text: "Reliable deployment, monitoring and iteration. Launch is the beginning of improvement, not the end of the work.",
+    title: "Ship it, then explain it",
+    text: "Every project is deployed, and each has a case study that records the decisions and the honest limits. If I cannot explain a choice in writing, I have not finished thinking about it.",
+    proof: "qr-studio",
   },
 ];

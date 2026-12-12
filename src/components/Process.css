@@ -85,3 +85,17 @@
     padding: 20px;
   }
 }
+
+.step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.step-link:hover {
+  text-decoration: underline;
+}

@@ -1,6 +1,8 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { process } from "../data";
+import { ArrowRight } from "lucide-react";
+import { process, projects } from "../data";
 import "./Process.css";
 
 export default function Process() {
@@ -19,10 +21,10 @@ export default function Process() {
         >
           <span className="eyebrow">How I work</span>
           <h2 className="section-title">
-            A process built for <span className="grad-text">outcomes</span>.
+            Habits you can <span className="grad-text">check</span>.
           </h2>
           <p className="section-lead">
-            Predictable, transparent and fast. This is the rhythm behind every build I deliver.
+            Four things I do on every build, each one tied to a project you can open and read.
           </p>
         </motion.div>
 
@@ -43,6 +45,12 @@ export default function Process() {
               <div className="step-card glass">
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+                {s.proof && (
+                  <Link to={`/work/${s.proof}`} className="step-link" data-cursor>
+                    Read the {projects.find((p) => p.slug === s.proof)?.title} case study{" "}
+                    <ArrowRight size={15} />
+                  </Link>
+                )}
               </div>
             </motion.div>
           ))}
