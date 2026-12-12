@@ -1,0 +1,60 @@
+.pd {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--text);
+  font-family: var(--font-body, inherit);
+}
+.pd-zone rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-dasharray: 5 6;
+}
+.pd-zone-label {
+  fill: var(--dim, var(--muted));
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+.pd-node rect {
+  fill: var(--surface-2);
+  stroke: var(--line-strong);
+}
+.pd-title {
+  fill: var(--text);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+.pd-sub {
+  fill: var(--muted);
+  font-size: 12.5px;
+}
+.pd-who {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+.pd-arrow {
+  fill: none;
+  stroke: var(--acc, var(--cyan));
+  stroke-width: 2;
+}
+.pd-head {
+  fill: var(--acc, var(--cyan));
+}
+.pd-label {
+  fill: var(--acc, var(--cyan));
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.pd-divider {
+  stroke: var(--line-strong);
+  stroke-dasharray: 3 6;
+}
+.pd-note {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}

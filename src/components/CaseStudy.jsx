@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Play } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { projects } from "../data";
 import { useCountUp } from "../hooks";
+import PlatformDiagram from "./PlatformDiagram";
 import "./CaseStudy.css";
 
 const rise = {
@@ -14,11 +15,14 @@ const rise = {
   transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
 };
 
-function Stat({ value, label }) {
+function Stat({ value, suffix = "", label }) {
   const [ref, n] = useCountUp(value);
   return (
     <div className="cs-stat">
-      <strong ref={ref}>{n}</strong>
+      <strong>
+        <span ref={ref}>{n.toLocaleString("en-US")}</span>
+        {suffix}
+      </strong>
       <span>{label}</span>
     </div>
   );
@@ -99,15 +103,17 @@ export default function CaseStudy() {
           <p className="cs-tagline">{c.tagline}</p>
 
           <div className="cs-actions">
-            <a
-              href={p.live}
-              target="_blank"
-              rel="noreferrer"
-              className="proj-btn proj-btn-main"
-              data-cursor
-            >
-              Live site <ArrowUpRight size={17} />
-            </a>
+            {p.live && (
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noreferrer"
+                className="proj-btn proj-btn-main"
+                data-cursor
+              >
+                Live site <ArrowUpRight size={17} />
+              </a>
+            )}
             {p.video && (
               <a href="#walkthrough" className="proj-btn" data-cursor>
                 Watch walkthrough
@@ -118,10 +124,13 @@ export default function CaseStudy() {
                 Admin demo
               </a>
             )}
-            <a href={p.github} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
-              <TbBrandGithub size={18} /> Source
-            </a>
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+                <TbBrandGithub size={18} /> Source
+              </a>
+            )}
           </div>
+          {c.note && <p className="cs-note">{c.note}</p>}
         </motion.div>
 
         <motion.dl
@@ -155,9 +164,22 @@ export default function CaseStudy() {
             <i />
             <i />
             <i />
-            <span>{p.live.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+            <span>
+              {c.diagram
+                ? "System architecture"
+                : p.live.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            </span>
           </div>
-          <img src={c.gallery[0].src} alt={c.gallery[0].alt} />
+          {c.diagram ? (
+            <>
+              <div className="cs-diagram">
+                <PlatformDiagram />
+              </div>
+              <p className="cs-hint">Swipe sideways to see the whole diagram</p>
+            </>
+          ) : (
+            <img src={c.gallery[0].src} alt={c.gallery[0].alt} />
+          )}
         </motion.div>
       </div>
 
@@ -171,7 +193,7 @@ export default function CaseStudy() {
           </motion.div>
           <motion.div {...rise} className="cs-stats">
             {c.stats.map((s) => (
-              <Stat key={s.label} value={s.value} label={s.label} />
+              <Stat key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
             ))}
           </motion.div>
         </div>
@@ -205,23 +227,40 @@ export default function CaseStudy() {
         </div>
       </section>
 
-      <section className="cs-section container">
-        <Heading eyebrow="Screens" title="A closer look" />
-        <div className="cs-gallery">
-          {c.gallery.slice(1).map((g) => (
-            <motion.figure
-              key={g.src}
-              {...rise}
-              className={"cs-fig" + (g.portrait ? " is-portrait" : "")}
-            >
-              <div className="cs-shot">
-                <img src={g.src} alt={g.alt} loading="lazy" />
-              </div>
-              <figcaption>{g.caption}</figcaption>
-            </motion.figure>
-          ))}
-        </div>
-      </section>
+      {c.flow && (
+        <section className="cs-section container">
+          <Heading eyebrow="Workflow" title="How an application travels" />
+          <div className="cs-flow">
+            {c.flow.map((s, i) => (
+              <motion.div key={s.title} {...rise} className="cs-arch-item glass">
+                <span className="cs-arch-step">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {c.gallery.length > 1 && (
+        <section className="cs-section container">
+          <Heading eyebrow="Screens" title="A closer look" />
+          <div className="cs-gallery">
+            {c.gallery.slice(1).map((g) => (
+              <motion.figure
+                key={g.src}
+                {...rise}
+                className={"cs-fig" + (g.portrait ? " is-portrait" : "")}
+              >
+                <div className="cs-shot">
+                  <img src={g.src} alt={g.alt} loading="lazy" />
+                </div>
+                <figcaption>{g.caption}</figcaption>
+              </motion.figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="cs-section container">
         <Heading eyebrow="Engineering" title="Decisions that matter" />
@@ -289,9 +328,11 @@ export default function CaseStudy() {
             >
               Start a conversation <ArrowRight size={17} />
             </Link>
-            <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
-              Try the live site <ArrowUpRight size={17} />
-            </a>
+            {p.live && (
+              <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+                Try the live site <ArrowUpRight size={17} />
+              </a>
+            )}
           </div>
         </motion.div>
 

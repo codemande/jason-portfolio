@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { TbBrandGithub } from "react-icons/tb";
 import { projects } from "../data";
 import { useTilt } from "../hooks";
+import PlatformDiagram from "./PlatformDiagram";
 import "./Projects.css";
 
 function Frame({ p, tilt, children }) {
@@ -38,7 +39,9 @@ function Frame({ p, tilt, children }) {
 
 function Project({ p, flip }) {
   const tilt = useTilt(6);
-  const host = p.live.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const host = p.live
+    ? p.live.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : "private client platform";
 
   return (
     <motion.article
@@ -60,7 +63,13 @@ function Project({ p, flip }) {
             <span>{host}</span>
           </div>
           <div className="browser-shot">
-            <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+            {p.preview === "diagram" ? (
+              <div className="browser-diagram">
+                <PlatformDiagram />
+              </div>
+            ) : (
+              <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+            )}
           </div>
         </Frame>
       </div>
@@ -88,9 +97,11 @@ function Project({ p, flip }) {
               <Link to={`/work/${p.slug}`} className="proj-btn proj-btn-main" data-cursor>
                 Case study <ArrowRight size={17} />
               </Link>
-              <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
-                Live site <ArrowUpRight size={17} />
-              </a>
+              {p.live && (
+                <a href={p.live} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+                  Live site <ArrowUpRight size={17} />
+                </a>
+              )}
             </>
           ) : (
             <a
@@ -108,9 +119,11 @@ function Project({ p, flip }) {
               Admin demo
             </a>
           )}
-          <a href={p.github} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
-            <TbBrandGithub size={18} /> Source
-          </a>
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer" className="proj-btn" data-cursor>
+              <TbBrandGithub size={18} /> Source
+            </a>
+          )}
         </div>
       </div>
     </motion.article>
@@ -132,8 +145,9 @@ export default function Projects() {
             Products that are <span className="grad-text">live</span>, not just concepts.
           </h2>
           <p className="section-lead">
-            Every project below is deployed and usable today. Open a live site to try it, or read
-            the case study for how it was built.
+            Every project below is real and in use. Open a live site to try it, or read the case
+            study for how it was built. Client work stays private, so its case study uses diagrams
+            instead.
           </p>
         </motion.div>
 

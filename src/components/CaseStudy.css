@@ -488,3 +488,47 @@
     height: 64px;
   }
 }
+
+.cs-note {
+  margin: 22px 0 0;
+  max-width: 640px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.cs-diagram {
+  overflow-x: auto;
+  padding: 18px;
+}
+.cs-diagram .pd {
+  min-width: 720px;
+}
+.cs-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 980px) {
+  .cs-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .cs-flow {
+    grid-template-columns: 1fr;
+  }
+}
+.cs-hint {
+  display: none;
+  margin: 0;
+  padding: 0 18px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--dim, var(--muted));
+}
+@media (max-width: 760px) {
+  .cs-hint {
+    display: block;
+  }
+}

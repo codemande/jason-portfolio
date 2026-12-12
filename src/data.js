@@ -132,6 +132,182 @@ export const projects = [
   {
     id: 1,
     index: "01",
+    title: "Recruitment Platform",
+    kind: "Client platform",
+    description:
+      "A hiring system that connects two organisations: a public application site, an admin dashboard for a recruitment agency and a reviewer hub for its client, joined by a signed API contract that retries safely. Built end to end for 3DEES Consulting Works and ECO Green Investments.",
+    highlights: [
+      "Five connected applications and two APIs, with email one-time-code sign-in and role-based permissions.",
+      "Approvals travel between the organisations by signed calls that can be retried and replayed without duplicating anything.",
+      "More than 1,100 automated test cases across the two APIs.",
+    ],
+    tech: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase Storage"],
+    image: "",
+    preview: "diagram",
+    slug: "recruitment-platform",
+    caseStudy: {
+      tagline:
+        "A hiring pipeline that spans two organisations: applicants apply on one site, an agency screens them, and its client reviews the approved ones in a separate system, with every handoff signed, retried and audited.",
+      role: "Full-stack developer (freelance)",
+      type: "Client project",
+      status: "Client system, private repositories",
+      note: "This is client work, so the live system and the source code are private. This case study uses diagrams in place of screenshots and contains no applicant data.",
+      diagram: true,
+      stats: [
+        { value: 5, suffix: "", label: "Connected applications" },
+        { value: 2, suffix: "", label: "Organisations integrated by API" },
+        { value: 1100, suffix: "+", label: "Automated test cases across two APIs" },
+      ],
+      overview: [
+        "3DEES Consulting Works is a recruitment agency and ECO Green Investments is one of its clients. The agency needed one place to receive applications, screen them and hand approved candidates to the client. The client needed its own place to review them. Neither organisation was going to reach into the other's database.",
+        "I built the whole system: the public application site, the agency's admin dashboard, the client's review hub, the two APIs behind them, and the integration that moves an applicant from one organisation to the other.",
+      ],
+      features: [
+        {
+          title: "Applying",
+          items: [
+            "A public site with job listings, job detail pages and a multi-step application form with document and photo uploads.",
+            "The form is driven by a field catalogue held on the server, so one definition shapes the form, its validation, the admin views and the data sent onward.",
+            "Confirmation emails to applicants and a contact form for business inquiries.",
+          ],
+        },
+        {
+          title: "Screening",
+          items: [
+            "Job management and an application pipeline from pending through shortlisted and screened to approved, rejected or saved.",
+            "Invitations by email, a shared notes timeline, scoring against configurable screening criteria, and flags for possible duplicate applicants.",
+            "Presence badges show who else has an application open, and every action is written to an audit trail.",
+            "Superadmins manage staff accounts and grant fine-grained permissions, and a cap per job limits how many candidates go to the client.",
+          ],
+        },
+        {
+          title: "Reviewing",
+          items: [
+            "The client's reviewers see each approved applicant with their documents, then accept, reject with a reason that is shared back, or save for later.",
+            "Documents of accepted applicants are copied into the client's own storage.",
+            "A team page lets the client's superadmin create reviewer accounts, with audit logging of account and decision activity.",
+          ],
+        },
+        {
+          title: "Operating it",
+          items: [
+            "An operations screen lists every delivery to the client, and failed ones can be retried by hand.",
+            "In-app notifications flag failed deliveries and incoming decisions on both sides.",
+            "Everything a person does to an application leaves a record that only superadmins can read.",
+          ],
+        },
+      ],
+      flow: [
+        {
+          title: "Apply",
+          text: "A candidate completes the application on the public site. Files go to private storage and a confirmation email is sent.",
+        },
+        {
+          title: "Screen",
+          text: "Agency staff shortlist, invite, score and annotate the application. Several people work the same queue, and conflicting edits are refused rather than overwritten.",
+        },
+        {
+          title: "Approve",
+          text: "Approving an application records the decision and queues the outbound message in the same database transaction, so one can never exist without the other.",
+        },
+        {
+          title: "Deliver",
+          text: "A background worker signs the message and pushes it to the client's API. Failures retry with growing waits, and any that give up appear on the operations screen.",
+        },
+        {
+          title: "Review",
+          text: "The client's reviewers open the applicant in their own hub and accept, reject with a reason, or save the applicant for later.",
+        },
+        {
+          title: "Return",
+          text: "The decision travels back to the agency by a signed callback with the same retry rules. The agency locks the application and shows the outcome, and a declined applicant can be resubmitted with a note.",
+        },
+      ],
+      decisions: [
+        {
+          title: "Two organisations, no shared database",
+          body: "The agency and the client each own their data. They exchange a versioned payload over signed requests, with separate keys for each direction so either side can rotate theirs independently, and with replay protection on every call.",
+        },
+        {
+          title: "Deliveries that survive failure",
+          body: "Messages between the organisations go through an outbox: the business change and the outgoing message commit together, and a worker delivers it with backoff. Workers are safe to run on several instances at once, and no network call is ever made while a database lock is held.",
+        },
+        {
+          title: "Safe to retry, safe to replay",
+          body: "Every message carries an event identifier, so the receiver can discard duplicates. A genuine resubmission and a redelivery of a lost message are told apart by a round counter, and a decision that has been made cannot be silently reopened by a retry.",
+        },
+        {
+          title: "Races fail loudly",
+          body: "Several staff work one queue and an approval is final. Status changes only apply if the status has not moved, an approval is refused if the applicant's content changed in the meantime, and note saves refuse to overwrite newer text. A lost race returns a clear conflict instead of corrupting anything.",
+        },
+        {
+          title: "Sign-in built for shared offices",
+          body: "A correct password triggers an emailed one-time code. Sessions use short-lived access tokens and rotating refresh tokens stored only as hashes, with one live session per account and a short grace window so two open tabs do not log each other out. Password reset never reveals whether an address is registered.",
+        },
+        {
+          title: "One definition for every form field",
+          body: "A field catalogue defines the application form once. The public site, the validation, the admin views and the payload sent to the client are all built from it, so adding a field does not mean editing four codebases.",
+        },
+      ],
+      architecture: [
+        {
+          name: "Front ends",
+          detail:
+            "A public site and an admin dashboard in React 19 and Vite, plus the client's review hub in TanStack Start with TypeScript, Tailwind and accessible Radix components.",
+        },
+        {
+          name: "APIs",
+          detail:
+            "Two Express services on Node 22 with raw, parameterised SQL on PostgreSQL, security headers, split rate limits and a central error handler.",
+        },
+        {
+          name: "Files and email",
+          detail:
+            "Private storage buckets where only object keys are stored and short-lived signed links are issued on demand. Email markup is built only through an escaping template.",
+        },
+        {
+          name: "Integration",
+          detail:
+            "A signed, versioned contract with outbox workers on both sides: a delivery worker, a decision callback worker and a document copy worker.",
+        },
+      ],
+      testing: {
+        intro:
+          "Both APIs have automated suites on Node's built-in test runner: 46 test files for the agency API and 17 for the client API, more than 1,100 test cases in total.",
+        layers: [
+          {
+            name: "Sign-in and permissions",
+            tool: "node --test",
+            covers:
+              "One-time codes, token rotation, session invalidation, login enumeration, password reset and every permission check.",
+          },
+          {
+            name: "Delivery between organisations",
+            tool: "node --test",
+            covers:
+              "Outbox retries and recovery, signed requests, resubmission versus redelivery, saved and declined decisions, and the callback and document copy workers.",
+          },
+          {
+            name: "Races and data integrity",
+            tool: "node --test",
+            covers:
+              "Approval cap races, concurrent status changes, hard delete rules, the audit trail, and notes that refuse to overwrite newer edits.",
+          },
+        ],
+      },
+      limits: [
+        "The tests run against in-memory fakes of the database, so they cannot prove SQL behaviour under real locking. A disposable test database is the next step.",
+        "The front ends are linted but have no automated UI tests yet.",
+        "Rate limits and sessions live in process memory, which suits a single instance. Several instances would need a shared store.",
+        "Schema changes are idempotent scripts rather than a migration framework.",
+      ],
+      gallery: [],
+    },
+    accent: "#34d399",
+  },
+  {
+    id: 2,
+    index: "02",
     title: "Eagle Store",
     kind: "Full-stack e-commerce",
     description:
@@ -304,8 +480,8 @@ export const projects = [
     accent: "#00e5ff",
   },
   {
-    id: 2,
-    index: "02",
+    id: 3,
+    index: "03",
     title: "PayrollPro",
     kind: "Business operations",
     description:
@@ -503,8 +679,8 @@ export const projects = [
     accent: "#a855f7",
   },
   {
-    id: 3,
-    index: "03",
+    id: 4,
+    index: "04",
     title: "QR Studio",
     kind: "Web tool",
     description:
