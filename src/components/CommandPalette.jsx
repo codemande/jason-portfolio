@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Copy,
+  Download,
   ExternalLink,
   FolderGit2,
   Mail,
@@ -39,6 +40,19 @@ export default function CommandPalette({ open, onClose, theme, onToggleTheme }) 
         label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode",
         icon: theme === "dark" ? Sun : Moon,
         run: onToggleTheme,
+      },
+      {
+        group: "Actions",
+        label: "Download CV",
+        icon: Download,
+        run: () => {
+          const a = document.createElement("a");
+          a.href = profile.resume;
+          a.download = profile.resumeName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        },
       },
       {
         group: "Actions",

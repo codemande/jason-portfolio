@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 import { profile } from "../data";
 import { useMagnetic, useScramble, useTypewriter } from "../hooks";
 import "./Hero.css";
@@ -93,6 +93,14 @@ export default function Hero({ ready }) {
             >
               Start a conversation
             </MagneticLink>
+            <a
+              href={profile.resume}
+              download={profile.resumeName}
+              className="btn btn-ghost"
+              data-cursor
+            >
+              <Download size={17} /> Download CV
+            </a>
           </motion.div>
         </motion.div>
 

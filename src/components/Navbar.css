@@ -161,14 +161,17 @@
     padding: 10px;
     background: rgba(10, 12, 24, 0.92);
   }
-  .nav-mobile button {
+  .nav-mobile button,
+  .nav-mobile a {
+    display: block;
     text-align: left;
     padding: 14px 16px;
     border-radius: 12px;
     color: var(--muted);
     font-size: 1rem;
   }
-  .nav-mobile button:hover {
+  .nav-mobile button:hover,
+  .nav-mobile a:hover {
     background: var(--surface-2);
     color: var(--text);
   }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Command, Menu, X } from "lucide-react";
+import { Command, FileDown, Menu, X } from "lucide-react";
 import { navLinks, profile } from "../data";
 import { useGoSection } from "../hooks";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -80,6 +80,10 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
             <Command size={14} />
             <span>{isMac ? "Cmd" : "Ctrl"} K</span>
           </button>
+          <a className="nav-cmd nav-cv" href={profile.resume} download={profile.resumeName}>
+            <FileDown size={14} />
+            <span>CV</span>
+          </a>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button className="nav-cta" onClick={() => go("contact")}>
             Hire me
@@ -112,6 +116,9 @@ export default function Navbar({ onOpenPalette, theme, onToggleTheme }) {
             >
               Command menu
             </button>
+            <a href={profile.resume} download={profile.resumeName} onClick={() => setOpen(false)}>
+              Download CV
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -15,6 +15,8 @@ export const profile = {
   subhead:
     "Software engineer building production-grade web platforms with React, Next.js, Node.js and PostgreSQL. Secure by design, fast by default, shipped for real users and ready to work with teams anywhere in the world.",
   photo: "/profile.webp",
+  resume: "/Jason_Ugoh_Resume.pdf",
+  resumeName: "Jason_Ugoh_Resume.pdf",
   logo: "/logo.webp",
 };
 
@@ -34,9 +36,9 @@ export const navLinks = [
 
 export const stats = [
   { value: 2, suffix: "+", label: "Years shipping to production" },
-  { value: 5, suffix: "", label: "Live products worked on at Mona" },
+  { value: 5, suffix: "", label: "Production products I have built for at Mona" },
   { value: 3, suffix: "", label: "Layers owned: interface, API, database" },
-  { value: 100, suffix: "%", label: "Of delivered features in live use" },
+  { value: 885, suffix: "", label: "Automated tests behind PayrollPro" },
 ];
 
 export const skills = [
@@ -81,8 +83,8 @@ export const experience = [
     points: [
       "Build and maintain frontends for a growing platform serving insurance partners, sales and repair partners and end users, with new users onboarding every week.",
       "Redesigned the company's official website and the mobile views of the customer-facing web application.",
-      "Built the web interface for the Buy Now, Pay Later and Loan features.",
-      "Every feature and redesign delivered has shipped to production and is in live use.",
+      "Built the web interface for the Buy Now, Pay Later and Loan features, now in production.",
+      "Every feature I have shipped here is in production and in live use.",
     ],
   },
   {

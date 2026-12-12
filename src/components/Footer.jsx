@@ -13,6 +13,9 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} {profile.name}. Designed and engineered by hand.
         </p>
         <nav className="footer-links" aria-label="Social links">
+          <a href={profile.resume} download={profile.resumeName}>
+            CV
+          </a>
           {socials.map((s) => (
             <a key={s.id} href={s.url} target="_blank" rel="noreferrer">
               {s.label}
